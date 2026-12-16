@@ -1,0 +1,86 @@
+name: site
+
+# The playbook: checks on every PR that touches it, the TODO gate on the docs-v1 tag, and a
+# deploy to GitHub Pages that only runs by hand (the first deploy is a launch step).
+on:
+  pull_request:
+    paths:
+      [
+        "site/**",
+        "taxonomy/**",
+        "data/**",
+        "src/render/brief.ts",
+        "CONTRIBUTING.md",
+        "docs/CONTRIBUTING.es.md",
+      ]
+  push:
+    branches: [main]
+    paths: ["site/**", "taxonomy/**", "data/**"]
+    tags: ["docs-v1"]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy to GitHub Pages"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci
+      - run: npm run check-taxonomy
+      - name: install the site
+        working-directory: site
+        run: npm ci
+      - name: generated pages are current
+        working-directory: site
+        run: npm run gen && git diff --exit-code src/content/docs
+      - name: rules-guard, cta-check, parity, length, trace-check
+        working-directory: site
+        env:
+          NOTAFLUKE_EXCLUSIONS_JSON: ${{ github.event_name == 'push' && secrets.NOTAFLUKE_EXCLUSIONS_JSON || '' }}
+        run: node scripts/check-site.mjs ${{ startsWith(github.ref, 'refs/tags/docs-v') && '--release' || '' }}
+      - uses: errata-ai/vale-action@v3.0.1
+        with:
+          files: site/src/content/docs
+          vale_flags: "--config=site/.vale.ini"
+          version: 3.32.0
+          fail_on_error: true
+      - name: build
+        working-directory: site
+        run: npx astro build
+      - name: links
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/site/dist "site/dist/**/*.html"
+          fail: true
+      - if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: site/dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5.0.1

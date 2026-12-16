@@ -1,0 +1,18 @@
+{
+  "name": "notafluke",
+  "version": "0.1.0",
+  "description": "Viral TikTok formats and hooks for apps, counted only when they repeat on 3+ independent accounts from 2+ apps",
+  "author": {
+    "name": "notafluke maintainers"
+  },
+  "homepage": "https://github.com/ugcscale/notafluke",
+  "repository": "https://github.com/ugcscale/notafluke",
+  "license": "MIT",
+  "keywords": ["tiktok", "ugc", "viral-hooks", "app-marketing", "mcp-server", "agent-skills"],
+  "mcpServers": {
+    "notafluke": {
+      "command": "npx",
+      "args": ["-y", "notafluke@0.1.0", "mcp"]
+    }
+  }
+}

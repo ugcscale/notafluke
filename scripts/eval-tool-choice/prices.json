@@ -1,0 +1,18 @@
+{
+  "models": [
+    {
+      "model": "google/gemini-3.1-flash-lite",
+      "usd_per_mtok_in": 0.25,
+      "usd_per_mtok_out": 1.5,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "usd_per_mtok_in": 0.1,
+      "usd_per_mtok_out": 0.5,
+      "source_url": "https://openrouter.ai/api/v1/models",
+      "checked_at": "2026-12-16"
+    }
+  ]
+}

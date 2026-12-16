@@ -1,0 +1,32 @@
+name: redact links and handles
+
+# Issues must never carry TikTok links or @handles (docs/spec/data-rules.md). This rewrites
+# them in new and edited issues and comments. It reads no code from forks.
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  redact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const redact = (t) =>
+              (t ?? "")
+                .replace(/https?:\/\/(?:www\.|vm\.|vt\.|m\.)?tiktok\.com\/\S*/gi, "[link removed]")
+                .replace(/(^|[^\w.@])@[A-Za-z0-9_.]{2,24}\b/g, "$1[handle removed]");
+            const isComment = Boolean(context.payload.comment);
+            const body = isComment ? context.payload.comment.body : context.payload.issue.body;
+            const clean = redact(body);
+            if (clean === (body ?? "")) return;
+            if (isComment)
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: context.payload.comment.id, body: clean });
+            else
+              await github.rest.issues.update({ ...context.repo, issue_number: context.payload.issue.number, body: clean });

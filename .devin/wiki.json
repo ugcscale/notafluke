@@ -1,0 +1,25 @@
+{
+  "repo_notes": [
+    {
+      "content": "notafluke is read-only: it scores TikTok videos that promote apps against their own account's baseline (HookScore) and calls a format validated only when it repeats on 3+ independent accounts from 2+ apps. It does not predict virality. Specs of record are in docs/spec/."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What notafluke is, the CLI, the MCP server, the skill and the open index"
+    },
+    {
+      "title": "HookScore and independence",
+      "purpose": "docs/spec/hookscore.md and the independence and validation rules in docs/spec/pipeline.md"
+    },
+    {
+      "title": "MCP server and skill",
+      "purpose": "The five read-only tools, the skill and the plugin (docs/spec/discovery.md)"
+    },
+    {
+      "title": "Open weekly index",
+      "purpose": "How the weekly dump is built and what it never contains (docs/spec/data-rules.md, DATA.md)"
+    }
+  ]
+}

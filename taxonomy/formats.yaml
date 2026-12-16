@@ -1,0 +1,153 @@
+# notafluke format taxonomy, v0 draft (2026-12-16, reviewed against the seed 2026-12-16)
+# Single source of truth for the classifier enum, the playbook pages and the MCP tools.
+# Status: every format starts as "candidate" until it is validated on 3+ independent accounts.
+# Examples are invented on purpose. Never put real handles, URLs or client apps here.
+
+version: 0
+formats:
+  - id: slideshow_transformation
+    label: { en: "Slideshow: transformation", es: "Carrusel: transformación" }
+    definition:
+      en: "Photo carousel showing a before and after or a progress story, with the app revealed on the last slide"
+      es: "Carrusel de fotos con un antes y después o una historia de progreso, y la app en la última slide"
+    signals: ["photo mode / slideshow", "2 to 10 slides", "before/after or day 1 vs day N text"]
+    example: "Slide 1: 'my room before I started tracking habits'. Slide 2: same room, tidy. Last slide: habit app screen"
+    counterexample: "A video of someone talking about their progress is talking_head_story, not a slideshow"
+    status: candidate
+
+  - id: slideshow_listicle
+    label: { en: "Slideshow: listicle", es: "Carrusel: lista" }
+    definition:
+      en: "Carousel of N tips, rules or apps where the promoted app is one item of the list"
+      es: "Carrusel de N tips, reglas o apps donde la app promocionada es un ítem más"
+    signals: ["numbered slides", "'5 apps that...' or 'rules I follow' text"]
+    example: "'4 apps that fixed my sleep', the third slide is the promoted app"
+    counterexample: "If only one app is shown and the story is about change, it is slideshow_transformation"
+    status: candidate
+
+  - id: demo_magic_moment
+    label: { en: "Demo: magic moment", es: "Demo: momento mágico" }
+    definition:
+      en: "Shows the app's input and output within a few seconds, so the result is the hook"
+      es: "Muestra el input y el output de la app en pocos segundos, y el resultado es el hook"
+    signals: ["phone or screen recording in the first 3 s", "result appears fast"]
+    example: "Point the camera at a plate, the app shows calories instantly"
+    counterexample: "A step-by-step tutorial is educational_explainer when the creator is on camera, faceless_screen_recording when only the screen shows"
+    status: candidate
+
+  - id: green_screen
+    label: { en: "Green screen", es: "Green screen" }
+    definition:
+      en: "Creator talks in front of a screenshot of the app, a post or a chart"
+      es: "La creadora habla delante de una captura de la app, de un post o de un gráfico"
+    signals: ["creator cut out over a background image", "pointing at the background"]
+    example: "Creator in front of her own spending chart from the app, reacting to it"
+    counterexample: "Screen recording with only a voiceover is faceless_screen_recording"
+    status: candidate
+
+  - id: talking_head_story
+    label: { en: "Talking head story", es: "Storytime a cámara" }
+    definition:
+      en: "Storytime or confession to camera about a personal problem, with the app as part of the solution"
+      es: "Storytime o confesión a cámara sobre un problema personal, con la app como parte de la solución"
+    signals: ["face to camera", "first person", "problem first"]
+    example: "'I failed my driving theory test twice, here is what changed'"
+    counterexample: "If the main point is a tip or a fact, it is educational_explainer"
+    status: candidate
+
+  - id: educational_explainer
+    label: { en: "Educational explainer", es: "Explicación educativa" }
+    definition:
+      en: "A tip or fact explained to camera or on a board, with the app as the tool"
+      es: "Un tip o un dato explicado a cámara o en un pizarrón, con la app como herramienta"
+    signals: ["teaching tone", "whiteboard or text overlays", "'did you know'"]
+    example: "'Your phone has a hidden storage hog, here is how to find it'"
+    counterexample: "A personal confession is talking_head_story"
+    status: candidate
+
+  - id: pov_skit
+    label: { en: "POV skit", es: "Sketch POV" }
+    definition:
+      en: "Acted scene or POV with a twist, where the app solves the situation"
+      es: "Escena actuada o POV con un giro, donde la app resuelve la situación"
+    signals: ["'POV:' text", "acting", "two characters or a scenario"]
+    example: "'POV: your roommate eats your labeled leftovers again', then a shared-fridge app"
+    counterexample: "A POV text over a real routine is native_integration"
+    status: candidate
+
+  - id: native_integration
+    label: { en: "Native integration", es: "Integración nativa" }
+    definition:
+      en: "A creator's normal routine format (what I eat, day in my life) with the app inside it"
+      es: "Un formato de rutina de la creadora (qué como, un día en mi vida) con la app adentro"
+    signals: ["routine format", "app appears as one step", "not scripted like an ad"]
+    example: "'What I eat in a day' where each meal is logged in the app"
+    counterexample: "If the app is the center from second 0, it is demo_magic_moment"
+    status: candidate
+
+  - id: comment_reply
+    label: { en: "Comment reply", es: "Respuesta a comentario" }
+    definition:
+      en: "Video reply to a comment, often 'what app is this?'"
+      es: "Video que responde a un comentario, muchas veces '¿qué app es?'"
+    signals: ["comment sticker on screen"]
+    example: "Reply to 'which app did you use?' showing the app"
+    counterexample: "A stitch or duet of another video is not a comment reply"
+    status: candidate
+
+  - id: faceless_screen_recording
+    label: { en: "Faceless screen recording", es: "Grabación de pantalla sin cara" }
+    definition:
+      en: "Only the screen or hands, with text or voiceover"
+      es: "Solo la pantalla o las manos, con texto o voz en off"
+    signals: ["no face", "screen recording or hands on phone"]
+    example: "Hands scrolling the app while text explains the trick"
+    counterexample: "If a creator appears over the screen, it is green_screen"
+    status: candidate
+
+  - id: founder_led
+    label: { en: "Founder led", es: "Contado por el fundador" }
+    definition:
+      en: "The founder tells the problem and why they built the app"
+      es: "El fundador cuenta el problema y por qué hizo la app"
+    signals: ["'I built', 'I made this app'", "founder identifies as maker"]
+    example: "'I built this app because I kept losing my receipts'"
+    counterexample: "A user telling their story is talking_head_story"
+    status: candidate
+
+  - id: ai_avatar
+    label: { en: "AI avatar", es: "Avatar con AI" }
+    definition:
+      en: "Synthetic presenter or digital clone delivers the message"
+      es: "Un presentador sintético o un clon digital da el mensaje"
+    signals: ["lip sync artifacts", "AI disclosure label"]
+    example: "An avatar reading a script about a language app"
+    counterexample: "A real creator with filters is not an AI avatar"
+    status: candidate
+
+  - id: text_dm_format
+    label: { en: "Text or DM format", es: "Formato chat o DM" }
+    definition:
+      en: "Chat, DM or notes on screen tell the story"
+      es: "Un chat, un DM o notas en pantalla cuentan la historia"
+    signals: ["message bubbles", "notes app UI"]
+    example: "A fake text thread where a friend recommends the app"
+    counterexample: "A real comment sticker is comment_reply"
+    status: candidate
+
+  - id: app_output_showcase
+    label: { en: "App output showcase", es: "Muestra de lo que hace la app" }
+    definition:
+      en: "The video is something made with the app (an edit, a generated image or song, a drawing, a game level) and the app is credited in text or caption, without explaining how it works"
+      es: "El video es algo hecho con la app (una edición, una imagen o canción generada, un dibujo, un nivel de un juego) y la app aparece en el texto o el caption, sin explicar cómo funciona"
+    signals: ["'made with' or 'app:' in caption", "template or trend hashtags", "no input shown, only the result", "often rides a trending audio"]
+    example: "A trending photo edit set to a popular sound, with 'edited in [app]' in the caption"
+    counterexample: "If the input and the result are both shown, it is demo_magic_moment; if it teaches the steps, it is educational_explainer or faceless_screen_recording"
+    status: candidate
+
+  - id: other
+    label: { en: "Other", es: "Otro" }
+    definition:
+      en: "Use only when no format fits. More than 10% of 'other' means the taxonomy needs a new candidate"
+      es: "Solo si ningún formato encaja. Más de 10% de 'other' indica que falta un candidato nuevo"
+    status: candidate

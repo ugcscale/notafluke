@@ -1,0 +1,26 @@
+name: Bug
+description: Something in the CLI, the MCP server or the index is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste API keys, TikTok links or handles. Output from `notafluke demo` is safe to share.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx notafluke --version` and `node --version`
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `notafluke doctor`
+      render: text

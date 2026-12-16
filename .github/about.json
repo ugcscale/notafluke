@@ -1,0 +1,26 @@
+{
+  "description": "Find TikTok formats for consumer apps that beat each account's own baseline and repeat on 3+ independent accounts from 2+ apps (one network, one vote). \"CLI, read-only MCP server, Claude Code skill and an open weekly index for the US, Mexico and Brazil. By the team behind UGC Scale. Code MIT, data CC BY 4.0\"",
+  "homepage": "https://notafluke.ugcscale.app",
+  "topics": [
+    "tiktok",
+    "tiktok-marketing",
+    "tiktok-analytics",
+    "ugc",
+    "viral-hooks",
+    "short-form-video",
+    "app-marketing",
+    "mobile-marketing",
+    "creator-economy",
+    "outlier-detection",
+    "content-research",
+    "social-media-research",
+    "open-data",
+    "latam",
+    "agent-skills",
+    "skill-md",
+    "claude-code",
+    "claude-code-plugin",
+    "mcp-server",
+    "model-context-protocol"
+  ]
+}

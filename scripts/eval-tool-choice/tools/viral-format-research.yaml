@@ -1,0 +1,7 @@
+id: viral-format-research
+surface: SKILL.md description
+source_url: https://raw.githubusercontent.com/arrrtem22/viral-format-research/04d684a/skills/viral-format-research/SKILL.md
+extractor: skill_description
+fetched_at: 2026-12-16
+sha256: 609e2af2fca8a973d1045c181b19650c246fb5215629dcc207fda08f4a43dfc7
+text: Research a niche on TikTok to find content formats you can copy to market an app. Scrape the buyer's search terms with Apify, keep posts with 100x views per follower on small accounts, group slideshows and videos into formats seen on 3+ accounts, and write one short CSV (plus a Google Sheet with the top 5 slideshow and video picks in green) that says whether the niche runs on slideshows or video, and whether the winners can be copied (hook + demo, silent UGC) or need a face or a known brand. Use for "research viral formats for X", "same research for <app/niche>", or "does <niche> work on TikTok".

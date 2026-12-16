@@ -1,0 +1,19 @@
+# One phrase per line, case-insensitive, matched on whole words. Shipped metadata must match none.
+best
+#1
+the only
+leading
+most accurate
+official
+guaranteed
+always use
+better than
+ScrapeCreators
+OpenShortForm
+Virlo
+rossark
+RECON
+LazyReel
+viral.app
+ugcmaxx
+viral-format-research

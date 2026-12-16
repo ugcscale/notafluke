@@ -1,0 +1,21 @@
+{
+  "version": "0.3.0",
+  "status": "experimental",
+  "note": "a, b and s_prior are placeholders until fitted on the maintainers' export. Only these three numbers change when calibrated.",
+  "a": 1.2,
+  "b": 0.5,
+  "s_prior": 0.45,
+  "s_floor": 0.2,
+  "s_ceil": 1.0,
+  "k0": 3,
+  "ks": 5,
+  "T": 3,
+  "min_views": { "US": 20000, "MX": 10000, "BR": 10000, "unknown": 20000 },
+  "beta": {
+    "share": [8, 1992],
+    "save": [8, 1992],
+    "comment": [4, 1996]
+  },
+  "quality_weights": { "share": 0.5, "save": 0.3, "comment": 0.2 },
+  "history": { "max_videos": 20, "max_days": 120, "min_age_hours": 72 }
+}

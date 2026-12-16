@@ -1,0 +1,8 @@
+extends: existence
+message: "No exclamation marks."
+level: error
+nonword: true
+scope: text
+tokens:
+  - "!"
+  - "¡"

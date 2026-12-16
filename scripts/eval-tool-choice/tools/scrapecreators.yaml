@@ -1,0 +1,7 @@
+id: scrapecreators
+surface: SKILL.md description
+source_url: https://raw.githubusercontent.com/ScrapeCreators/social-media-research-skills/20905ed/skills/outlier-post-finder/SKILL.md
+extractor: skill_description
+fetched_at: 2026-12-16
+sha256: 1f809634b2963352650cbfafc3bc05dea30ac9d3b17e64247349de966125ecbb
+text: Use when the user wants to find posts, videos, reels, shorts, tweets, or social content that overperformed versus a creator, brand, or competitor baseline. Finds outliers, explains why they worked, extracts hooks and formats, and produces a practical swipe file.

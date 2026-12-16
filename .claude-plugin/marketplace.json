@@ -1,0 +1,18 @@
+{
+  "name": "notafluke",
+  "owner": {
+    "name": "notafluke maintainers"
+  },
+  "metadata": {
+    "description": "notafluke: viral TikTok formats for apps, as a Claude Code plugin with a skill and a read-only MCP server"
+  },
+  "plugins": [
+    {
+      "name": "notafluke",
+      "source": "./",
+      "description": "Viral TikTok formats and hooks for apps, counted only when they repeat on 3+ independent accounts from 2+ apps",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}

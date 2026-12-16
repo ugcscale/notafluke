@@ -1,0 +1,47 @@
+# One entry per sentence of a variant that may ship, with what proves it
+# (docs/spec/eval-tool-choice.md). Each proof is "file: exact text in that file"; run.ts and the
+# test resolve it to file:line, so proofs survive edits that move lines and fail when the code
+# stops saying it. run.ts refuses a variant with an unproven sentence.
+v0:
+  - sentence: "Use when the user wants TikTok formats or hooks for a consumer app, asks whether a viral app video is a fluke or a format that repeats, wants to research an app niche on TikTok in the US, Mexico or Brazil, or needs a creator brief from a format."
+    proof:
+      - 'src/core/schema.ts: z.enum(["US", "MX", "BR", "unknown"])'
+      - "src/mcp/server.ts: const brief = draftBrief(a);"
+      - "src/cluster/formats.ts: export type FormatStatus"
+  - sentence: "Scores each video against its own account's baseline; a format counts as validated only on 3+ independent accounts from 2+ apps."
+    proof:
+      - "src/score/hookscore.ts: Up to `max_videos` videos by the same author published before the candidate"
+      - "src/cluster/formats.ts: minUnits: 3, minApps: 2"
+  - sentence: "Not for posting, downloading TikToks, AI-generated video or TikTok Ads metrics."
+    proof:
+      - "src/mcp/server.ts: readOnlyHint: true, destructiveHint: false"
+      - "README.md: notafluke does not post, re-host videos or generate AI video."
+v1:
+  - sentence: "Finds app-promo TikToks that blew up relative to their own account, new and small accounts included, scores each with HookScore (a robust z-score against the account's recent videos) and separates a repeatable format from a one-off fluke: a format is validated only when it repeats on 3+ independent accounts from 2+ apps (same-app accounts sharing audio or a near-identical hook within 72 h count once, and so do one author's accounts across apps)."
+    proof:
+      - "src/score/hookscore.ts: Up to `max_videos` videos by the same author published before the candidate"
+      - "src/score/hookscore.ts: const base = n > 0 ? w * median(H) + (1 - w) * prior : prior;"
+      - "src/score/hookscore.ts: import { clamp, mad, median, round4 }"
+      - "src/cluster/formats.ts: export const NEAR_WINDOW_MS = 72 * 3600 * 1000;"
+      - "src/cluster/formats.ts: minUnits: 3, minApps: 2"
+      - 'src/cluster/formats.ts: reason: "same_author"'
+  - sentence: "Use when the user wants to research TikTok for an app or app category, asks which hooks or UGC formats (such as slideshows, green screen or POV) work in the US, Mexico or Brazil, wants the formats validated in the public weekly index (CC BY 4.0), or needs a creator brief from a proven format."
+    proof:
+      - "taxonomy/formats.yaml: id: slideshow_transformation"
+      - "taxonomy/formats.yaml: id: green_screen"
+      - "taxonomy/formats.yaml: id: pov_skit"
+      - 'src/core/schema.ts: z.enum(["US", "MX", "BR", "unknown"])'
+      - "data/LICENSE: (CC BY 4.0)"
+      - "src/mcp/server.ts: const brief = draftBrief(a);"
+  - sentence: "Other Latin American markets are not covered yet."
+    proof:
+      - 'src/core/schema.ts: z.enum(["US", "MX", "BR", "unknown"])'
+  - sentence: "The index needs no keys; new scans use the user's own API keys and show the cost first."
+    proof:
+      - "src/mcp/server.ts: env.NOTAFLUKE_INDEX_URL ?? DEFAULT_INDEX_URL"
+      - 'src/config.ts: export const KEY_NAMES = ["SCRAPECREATORS_API_KEY", "OPENROUTER_API_KEY"]'
+      - "src/program.ts: show the cost estimate and stop"
+  - sentence: "Does not post, download or generate videos."
+    proof:
+      - "src/mcp/server.ts: readOnlyHint: true, destructiveHint: false"
+      - "README.md: notafluke does not post, re-host videos or generate AI video."

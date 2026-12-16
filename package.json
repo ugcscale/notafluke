@@ -1,0 +1,97 @@
+{
+  "name": "notafluke",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find TikTok formats for consumer apps that repeat on 3+ independent accounts from 2+ apps, each video scored against its own account's baseline. CLI, read-only MCP server, Claude Code skill and an open weekly index",
+  "keywords": [
+    "tiktok",
+    "tiktok-marketing",
+    "viral",
+    "viral-hooks",
+    "hooks",
+    "ugc",
+    "outlier-detection",
+    "short-form-video",
+    "app-marketing",
+    "mobile-marketing",
+    "creator-brief",
+    "content-research",
+    "latam",
+    "open-data",
+    "cli",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-code",
+    "agent-skills"
+  ],
+  "homepage": "https://github.com/ugcscale/notafluke#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ugcscale/notafluke.git"
+  },
+  "bugs": "https://github.com/ugcscale/notafluke/issues",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "notafluke": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./core": {
+      "types": "./dist/core.d.mts",
+      "default": "./dist/core.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "taxonomy",
+    "cohorts",
+    "site/src/content/docs"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "lint": "biome check . && node scripts/check-lint-guard.mjs",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && node --test test/check-taxonomy.test.mjs",
+    "check-taxonomy": "node scripts/check-taxonomy.mjs",
+    "simulate": "node --experimental-strip-types --no-warnings scripts/simulate.ts",
+    "record": "node --experimental-strip-types --no-warnings scripts/record.ts",
+    "anonymize": "node --experimental-strip-types --no-warnings scripts/anonymize.ts",
+    "gen-demo": "node --experimental-strip-types --no-warnings scripts/gen-demo.ts",
+    "spike": "node --experimental-strip-types --no-warnings scripts/spike.ts",
+    "gen-taxonomy": "node scripts/gen-taxonomy.mjs",
+    "eval": "node --experimental-strip-types --no-warnings scripts/eval-classifier.ts",
+    "gen-index-schema": "node --experimental-strip-types --no-warnings scripts/gen-index-schema.ts",
+    "check-public": "node --experimental-strip-types --no-warnings scripts/check-public.ts",
+    "reid-sample": "node --experimental-strip-types --no-warnings scripts/reid-sample.ts",
+    "gen-metadata": "node --experimental-strip-types --no-warnings scripts/gen-metadata.ts"
+  },
+  "dependencies": {
+    "@clack/prompts": "1.9.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "commander": "15.1.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@biomejs/biome": "2.6.11",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "22.20.8",
+    "fast-check": "4.11.0",
+    "publint": "0.3.25",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "mcpName": "app.ugcscale/notafluke-viral-tiktok-formats"
+}

@@ -1,0 +1,7 @@
+id: lazyreel
+surface: MCP package description
+source_url: https://raw.githubusercontent.com/dylanpakd-cyber/lazyreel/42b055d/mcp/package.json
+extractor: json_description
+fetched_at: 2026-12-16
+sha256: 9130cec50a0114640d5e83a9e0339393a89d54f70ad2824e634dbc987ebc5a48
+text: "LazyReel: an MCP server that gives a coding agent genuinely good short-form / UGC video marketing skills (ideation, niche analysis, format teardown, hooks, shoot briefs, anti-slop rewrites)."

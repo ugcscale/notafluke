@@ -1,0 +1,6 @@
+extends: existence
+message: "Say the point directly instead of 'not just X but Y'."
+level: error
+ignorecase: true
+raw:
+  - '\b(not (just|only)|no (solo|sólo))\b[^.]{1,60}\b(but|sino)\b'

@@ -1,0 +1,24 @@
+extends: existence
+message: "Plain words only: '%s'."
+level: error
+ignorecase: true
+tokens:
+  - delve
+  - leverage
+  - seamless(ly)?
+  - robust
+  - unlock
+  - game[- ]changer
+  - elevate
+  - tapestry
+  - landscape
+  - realm
+  - supercharge
+  - cutting[- ]edge
+  - in today's
+  - navigate the
+  - empower
+  - potenciar
+  - sin fisuras
+  - en el panorama actual
+  - desbloquear

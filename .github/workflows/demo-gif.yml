@@ -1,0 +1,26 @@
+name: demo gif
+
+# Renders docs/demo.gif from demo.tape and uploads it as an artifact. Run by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build && npm link
+      - uses: charmbracelet/vhs-action@v3
+        with:
+          path: demo.tape
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-gif
+          path: docs/demo.gif

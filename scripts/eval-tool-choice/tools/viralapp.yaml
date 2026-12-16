@@ -1,0 +1,7 @@
+id: viralapp
+surface: registry description
+source_url: https://registry.modelcontextprotocol.io/v0/servers?search=io.github.fmd-labs/viral-app&version=latest
+extractor: registry_description
+fetched_at: 2026-12-16
+sha256: 52984f7b994712ee5b137ae35f99a99f069921e796be670f6a3e8cb021c6c459
+text: "UGC analytics and Creator Hub for TikTok, Instagram and YouTube: tracking, campaigns, jobs, events."

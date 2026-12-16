@@ -1,0 +1,17 @@
+id: recon
+surface: SKILL.md description
+source_url: https://raw.githubusercontent.com/ottiwroteit/recon-skills/0a74320/recon-research/SKILL.md
+extractor: skill_description
+fetched_at: 2026-12-16
+sha256: fc5964c1d8d2cf31780b7a82580d7d9cdd55307ddfe24fd12996ec5887981116
+text: |-
+  Find what is actually working on TikTok using RECON UGC, and explain why.
+  Use when: "what's working on TikTok", "find viral videos about X",
+  "why did this video pop", "break down this video", "what hooks are
+  working", "show me trending formats", "research short-form for my app",
+  or any request to study real short-form performance before making
+  content. Searches RECON's indexed library, reads beat-by-beat
+  breakdowns, and reports findings weighted by Heat Signature (how far a
+  video beat its own creator's usual reach) rather than raw views.
+  NOT for: comparing tracked brands (use recon-competitors) or turning
+  findings into a shoot plan (use recon-brief).

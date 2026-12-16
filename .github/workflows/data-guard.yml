@@ -1,0 +1,45 @@
+name: data guard
+
+# Every change to data/ is checked: strict schema, public guard and, when the secret is set,
+# the removal list. Only the index bot may change data/snapshots and data/latest.json.
+on:
+  pull_request:
+    paths: ["data/**"]
+  push:
+    branches: [main]
+    paths: ["data/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: schema, public guard and removal list
+        env:
+          NOTAFLUKE_EXCLUSIONS_JSON: ${{ secrets.NOTAFLUKE_EXCLUSIONS_JSON }}
+        run: npm run check-public
+      - name: only the index bot changes snapshots
+        if: github.event_name == 'pull_request'
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BOT: ${{ vars.INDEX_BOT_LOGIN }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE" HEAD -- data/snapshots data/latest.json)
+          if [ -n "$changed" ] && [ "$AUTHOR" != "${BOT:-none}" ]; then
+            echo "data/snapshots and data/latest.json are written by the index bot only"
+            exit 1
+          fi
+      - name: npm pack never includes data/
+        run: |
+          npm pack --dry-run --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const f=JSON.parse(s)[0].files.map(x=>x.path);const bad=f.filter(p=>p.startsWith('data/'));if(bad.length){console.error(bad.join('\n'));process.exit(1)}})"

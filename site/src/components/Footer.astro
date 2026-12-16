@@ -1,0 +1,12 @@
+---
+// Starlight's footer plus the commercial box on pages with `cta: true` in their frontmatter.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import Cta from "./Cta.astro";
+
+const route = Astro.locals.starlightRoute;
+const show = Boolean(route.entry.data.cta);
+const campaign = route.id.replace(/^es\//, "") || "index";
+---
+
+{show && <Cta campaign={campaign} lang={route.lang} />}
+<Default />

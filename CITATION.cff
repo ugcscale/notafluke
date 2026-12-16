@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use notafluke or its index, please cite it as below."
+title: "notafluke"
+abstract: "Find TikTok formats for consumer apps that beat each account's own baseline and repeat on 3+ independent accounts from 2+ apps (one network, one vote)."
+type: software
+authors:
+  - name: "UGC Scale"
+repository-code: "https://github.com/ugcscale/notafluke"
+url: "https://notafluke.ugcscale.app"
+license: MIT
+version: "0.1.0"
+keywords:
+  - tiktok
+  - tiktok-marketing
+  - viral
+  - viral-hooks
+  - hooks
+  - ugc
+  - outlier-detection
+  - short-form-video
+  - app-marketing
+  - mobile-marketing
+  - creator-brief
+  - content-research
+  - latam
+  - open-data
+  - cli
+  - mcp
+  - mcp-server
+  - model-context-protocol
+  - claude-code
+  - agent-skills

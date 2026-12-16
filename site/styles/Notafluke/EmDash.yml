@@ -1,0 +1,7 @@
+extends: existence
+message: "Use a comma, a colon or a new sentence instead of a dash ('%s')."
+level: error
+nonword: true
+tokens:
+  - "—"
+  - "–"

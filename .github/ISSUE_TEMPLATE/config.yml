@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Remove an app or a video from the index
+    url: https://github.com/ugcscale/notafluke/blob/main/PRIVACY.md
+    about: Removals go by email, never through a public issue. Handled within 72 h.
+  - name: Questions and scans you want to share
+    url: https://github.com/ugcscale/notafluke/discussions
+    about: Ask, or tell us which niches you scan.

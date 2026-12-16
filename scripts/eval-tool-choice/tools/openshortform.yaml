@@ -1,0 +1,7 @@
+id: openshortform
+surface: plugin.json description
+source_url: https://raw.githubusercontent.com/Virlo-AI/openshortform/3f9e8eb/.claude-plugin/plugin.json
+extractor: json_description
+fetched_at: 2026-12-16
+sha256: 1c662d6ac66a94ec45e7087a0e4c86c5b852519686db1aca54aa244cf0064821
+text: "OpenShortForm: open-source short-form video intelligence for Claude Code and AI agents. A free audit of any TikTok, YouTube Shorts or Instagram Reels account (every post measured against the account's own typical views, no API key), plus 17 Virlo-powered skills for what's breaking out across a whole niche: outliers, hooks, trends, sounds, scripts, competitors, creators, comments and Meta ads."

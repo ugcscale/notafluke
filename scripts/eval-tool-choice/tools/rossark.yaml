@@ -1,0 +1,7 @@
+id: rossark
+surface: SKILL.md description
+source_url: https://raw.githubusercontent.com/rossark0/rossark-viral-scout/311f4d0/SKILL.md
+extractor: skill_description
+fetched_at: 2026-12-16
+sha256: 2c2cb56055c31d6819e914eb9a2e0805d719079a27dcba700778fdc20a65f7bf
+text: Finds TikTok accounts that promote one app and are going viral right now, checks each one against strict quality rules (active, viral, not a fluke, not boosted, real app, one app per account), names the video format each uses, and files them in an Obsidian vault with covers, format notes and niche indexes. Use whenever someone wants app accounts or UGC accounts that are blowing up, viral app marketing examples, winning TikTok formats for apps, "find me more accounts", a new grab list, or to add, re-check or retag accounts in the App Formats Vault, even if they don't say TikTok or name this skill.

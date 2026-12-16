@@ -1,0 +1,101 @@
+# notafluke hook taxonomy, v0 draft (2026-12-16, reviewed against the seed 2026-12-16)
+# The hook is what happens in the first 1 to 3 seconds: spoken words, on-screen text and the first image.
+# Templates use [SLOTS]. Spanish is neutral, with "tú". Examples are invented.
+
+version: 0
+hooks:
+  - id: pain_callout
+    label: { en: "Pain callout", es: "Nombra un dolor" }
+    definition:
+      en: "Names a pain the viewer feels"
+      es: "Nombra un dolor que siente quien mira"
+    templates:
+      en: ["I hate [TASK]", "I used to struggle with [PROBLEM]"]
+      es: ["Odio [TAREA]", "Antes me costaba muchísimo [PROBLEMA]"]
+
+  - id: audience_callout
+    label: { en: "Audience callout", es: "Le habla a un público" }
+    definition:
+      en: "Speaks to a specific group so they stop scrolling"
+      es: "Le habla a un grupo concreto para que deje de scrollear"
+    templates:
+      en: ["As a [IDENTITY], here are my [N] rules", "If you [SITUATION], watch this", "This is your sign to [ACTION]"]
+      es: ["Si eres [IDENTIDAD], estas son mis [N] reglas", "Si [SITUACIÓN], mira esto", "Esta es tu señal para [ACCIÓN]"]
+
+  - id: curiosity_gap
+    label: { en: "Curiosity gap", es: "Intriga" }
+    definition:
+      en: "Promises something without revealing it"
+      es: "Promete algo sin revelarlo"
+    templates:
+      en: ["Nobody talks about this [THING]", "I found out why [RESULT]"]
+      es: ["Nadie habla de esto: [COSA]", "Descubrí por qué [RESULTADO]"]
+
+  - id: result_first
+    label: { en: "Result first", es: "Primero el resultado" }
+    definition:
+      en: "Opens with the result or the before and after"
+      es: "Abre con el resultado o con el antes y después"
+    templates:
+      en: ["Before and after [TIME] of [ACTION]", "This is [RESULT] in [TIME]"]
+      es: ["Antes y después de [TIEMPO] de [ACCIÓN]", "Esto es [RESULTADO] en [TIEMPO]"]
+
+  - id: pov_scenario
+    label: { en: "POV scenario", es: "Escenario POV" }
+    definition:
+      en: "Puts the viewer inside a situation"
+      es: "Pone a quien mira dentro de una situación"
+    templates:
+      en: ["POV: you [SITUATION]"]
+      es: ["POV: [SITUACIÓN]"]
+
+  - id: disbelief
+    label: { en: "Disbelief", es: "No lo puedo creer" }
+    definition:
+      en: "Surprise that something exists or that the viewer did not know it"
+      es: "Sorpresa porque algo existe o porque quien mira no lo sabía"
+    templates:
+      en: ["Imagine [FEAR] when this literally exists", "Why did nobody tell me about [THING]", "[N] years of [ACTIVITY] and I only just found this"]
+      es: ["Imagina [MIEDO] cuando esto existe", "¿Por qué nadie me dijo de [COSA]?", "[N] años de [ACTIVIDAD] y apenas ahora descubro esto"]
+
+  - id: interactive_rating
+    label: { en: "Interactive rating", es: "Pide puntuar, elegir o adivinar" }
+    definition:
+      en: "Asks the viewer to rate, choose or guess, which drives comments"
+      es: "Pide puntuar, elegir o adivinar, y eso genera comentarios"
+    templates:
+      en: ["Rate your [THING] from 1 to 10", "Which one are you?", "Can you guess [THING]?"]
+      es: ["Puntúa tu [COSA] del 1 al 10", "¿Cuál eres tú?", "¿Adivinas [COSA]?"]
+
+  - id: list_promise
+    label: { en: "List promise", es: "Promete una lista" }
+    definition:
+      en: "Promises N items"
+      es: "Promete N ítems"
+    templates:
+      en: ["[N] apps that [BENEFIT]", "[N] things I stopped doing"]
+      es: ["[N] apps que [BENEFICIO]", "[N] cosas que dejé de hacer"]
+
+  - id: contrarian
+    label: { en: "Contrarian", es: "A contracorriente" }
+    definition:
+      en: "Tells the viewer to stop doing something common"
+      es: "Le dice a quien mira que deje de hacer algo común"
+    templates:
+      en: ["Stop using [X] to [TASK]", "Don't [COMMON ACTION]"]
+      es: ["Deja de usar [X] para [TAREA]", "No [ACCIÓN COMÚN]"]
+
+  - id: how_to
+    label: { en: "How-to promise", es: "Promete un cómo" }
+    definition:
+      en: "Promises to show how to get a specific result, usually a tutorial"
+      es: "Promete mostrar cómo lograr un resultado concreto, casi siempre un tutorial"
+    templates:
+      en: ["How to [RESULT] in [TIME]", "How I made [THING]"]
+      es: ["Cómo [RESULTADO] en [TIEMPO]", "Así hice [COSA]"]
+
+  - id: other
+    label: { en: "Other", es: "Otro" }
+    definition:
+      en: "Use only when no hook type fits"
+      es: "Solo si ningún tipo encaja"

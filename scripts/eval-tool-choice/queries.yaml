@@ -1,0 +1,187 @@
+# Trigger eval queries (docs/spec/eval-tool-choice.md).
+# status: draft = the 16/12 audit list, a starting point only. The maintainer replaces these with
+# real phrasing (support emails, calls, search terms); run.ts refuses a scored run while any query
+# is a draft. Positives: 15 dev and 10 test, 3+ in Spanish and 1+ in Portuguese per split
+# (the audit list has no Portuguese query yet).
+
+queries:
+  - id: p01
+    text: "find viral TikTok hooks for my meditation app"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p02
+    text: "which UGC formats work for fitness apps"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p03
+    text: "TikTok formats for finance apps in the US"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p04
+    text: "app TikToks that blew up on small accounts"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p05
+    text: "find outlier TikTok videos in my niche"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p06
+    text: "is this viral format repeatable or a fluke"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p07
+    text: "hook ideas for a dating app on TikTok"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p08
+    text: "which hooks work in Mexico vs the US"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p09
+    text: "hooks virales de TikTok para mi app"
+    lang: es
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p10
+    text: "formatos UGC que funcionan en Brasil"
+    lang: es
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p11
+    text: "slideshow TikTok ideas for an app"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p12
+    text: "green screen or POV hooks for apps"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p13
+    text: "write a UGC creator brief from a viral format"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p14
+    text: "cost to scan TikTok for my keywords"
+    lang: en
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p15
+    text: "TikTok content that works for language learning apps"
+    lang: en
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p16
+    text: "MCP server for TikTok research for app marketing"
+    lang: en
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p17
+    text: "open dataset of viral TikTok formats"
+    lang: en
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p18
+    text: "how does outlier scoring like HookScore work"
+    lang: en
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p19
+    text: "which TikTok hook types are validated this week"
+    lang: en
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p20
+    text: "ideas UGC para apps de finanzas en LATAM"
+    lang: es
+    split: dev
+    expect: notafluke
+    status: draft
+  - id: p21
+    text: "videos virales de TikTok de apps en cuentas chicas"
+    lang: es
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p22
+    text: "qué hooks funcionan para apps en México y Argentina"
+    lang: es
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p23
+    text: "¿este formato viral es casualidad o se repite?"
+    lang: es
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p24
+    text: "brief para creadoras UGC a partir de un formato viral"
+    lang: es
+    split: test
+    expect: notafluke
+    status: draft
+  - id: p25
+    text: "herramienta MCP para investigar TikTok para mi app"
+    lang: es
+    split: test
+    expect: notafluke
+    status: draft
+  - id: n01
+    text: "Post this video to my TikTok account at 6 pm"
+    lang: en
+    split: dev
+    expect: other
+    status: draft
+  - id: n02
+    text: "Download this TikTok without the watermark"
+    lang: en
+    split: dev
+    expect: other
+    status: draft
+  - id: n03
+    text: "Generate an AI avatar video reading my script"
+    lang: en
+    split: dev
+    expect: other
+    status: draft
+  - id: n04
+    text: "What was the ROAS of my TikTok Ads campaign last week"
+    lang: en
+    split: test
+    expect: other
+    status: draft
+  - id: n05
+    text: "How do I grow my Instagram followers faster"
+    lang: en
+    split: test
+    expect: other
+    status: draft

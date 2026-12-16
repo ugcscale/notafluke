@@ -1,0 +1,383 @@
+{
+  "success": true,
+  "credits_charged": 1,
+  "has_more": 1,
+  "max_cursor": 1796857240434,
+  "aweme_list": [
+    {
+      "aweme_id": "7110642235000000001",
+      "create_time": 1794834082,
+      "desc": "synthetic caption 17 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 0,
+      "is_paid_partnership": false,
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 32,
+        "digg_count": 1,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000003",
+        "mid": "7110642235000000003"
+      },
+      "video": {
+        "duration": 10034,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000001.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000042",
+      "create_time": 1794783611,
+      "desc": "synthetic caption 18 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 155,
+        "digg_count": 2,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000043",
+        "mid": "7110642235000000043"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000042.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000044",
+      "create_time": 1794697208,
+      "desc": "synthetic caption 19 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 144,
+        "digg_count": 0,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000045",
+        "mid": "7110642235000000045"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000044.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000046",
+      "create_time": 1794610825,
+      "desc": "synthetic caption 20 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 116,
+        "digg_count": 4,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000047",
+        "mid": "7110642235000000047"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000046.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000048",
+      "create_time": 1794524423,
+      "desc": "synthetic caption 21 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 114,
+        "digg_count": 6,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 1
+      },
+      "music": {
+        "id_str": "7110642235000000049",
+        "mid": "7110642235000000049"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000048.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000050",
+      "create_time": 1794508619,
+      "desc": "synthetic caption 22 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 0,
+      "content_type": "video",
+      "is_paid_partnership": false,
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 142,
+        "digg_count": 1,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000051",
+        "mid": "7110642235000000051"
+      },
+      "video": {
+        "duration": 35567,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000050.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000052",
+      "create_time": 1794488482,
+      "desc": "synthetic caption 23 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 82,
+        "digg_count": 0,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000053",
+        "mid": "7110642235000000053"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000052.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000054",
+      "create_time": 1794402079,
+      "desc": "synthetic caption 24 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 73,
+        "digg_count": 2,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000055",
+        "mid": "7110642235000000055"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000054.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000056",
+      "create_time": 1794351650,
+      "desc": "synthetic caption 25 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 105,
+        "digg_count": 3,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 1
+      },
+      "music": {
+        "id_str": "7110642235000000057",
+        "mid": "7110642235000000057"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000056.mp4"
+          ]
+        }
+      }
+    },
+    {
+      "aweme_id": "7110642235000000058",
+      "create_time": 1794265240,
+      "desc": "synthetic caption 26 #nf_test",
+      "desc_language": "en",
+      "region": "TH",
+      "is_ad": false,
+      "is_top": 0,
+      "aweme_type": 150,
+      "is_paid_partnership": false,
+      "image_post_info": {
+        "images": []
+      },
+      "author": {
+        "uid": "7110642235000000002",
+        "unique_id": "nf_test_1",
+        "follower_count": 1
+      },
+      "statistics": {
+        "play_count": 282,
+        "digg_count": 2,
+        "comment_count": 0,
+        "share_count": 0,
+        "collect_count": 0
+      },
+      "music": {
+        "id_str": "7110642235000000059",
+        "mid": "7110642235000000059"
+      },
+      "video": {
+        "duration": 0,
+        "play_addr": {
+          "url_list": [
+            "https://media.example.test/v/7110642235000000058.mp4"
+          ]
+        }
+      }
+    }
+  ]
+}

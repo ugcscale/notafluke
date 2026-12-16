@@ -1,0 +1,419 @@
+{
+  "formats": [
+    {
+      "id": "slideshow_transformation",
+      "label": "Slideshow: transformation",
+      "definition": "Photo carousel showing a before and after or a progress story, with the app revealed on the last slide",
+      "signals": [
+        "photo mode / slideshow",
+        "2 to 10 slides",
+        "before/after or day 1 vs day N text"
+      ],
+      "counterexample": "A video of someone talking about their progress is talking_head_story, not a slideshow",
+      "example": "Slide 1: 'my room before I started tracking habits'. Slide 2: same room, tidy. Last slide: habit app screen",
+      "es": {
+        "label": "Carrusel: transformación",
+        "definition": "Carrusel de fotos con un antes y después o una historia de progreso, y la app en la última slide"
+      }
+    },
+    {
+      "id": "slideshow_listicle",
+      "label": "Slideshow: listicle",
+      "definition": "Carousel of N tips, rules or apps where the promoted app is one item of the list",
+      "signals": [
+        "numbered slides",
+        "'5 apps that...' or 'rules I follow' text"
+      ],
+      "counterexample": "If only one app is shown and the story is about change, it is slideshow_transformation",
+      "example": "'4 apps that fixed my sleep', the third slide is the promoted app",
+      "es": {
+        "label": "Carrusel: lista",
+        "definition": "Carrusel de N tips, reglas o apps donde la app promocionada es un ítem más"
+      }
+    },
+    {
+      "id": "demo_magic_moment",
+      "label": "Demo: magic moment",
+      "definition": "Shows the app's input and output within a few seconds, so the result is the hook",
+      "signals": [
+        "phone or screen recording in the first 3 s",
+        "result appears fast"
+      ],
+      "counterexample": "A step-by-step tutorial is educational_explainer when the creator is on camera, faceless_screen_recording when only the screen shows",
+      "example": "Point the camera at a plate, the app shows calories instantly",
+      "es": {
+        "label": "Demo: momento mágico",
+        "definition": "Muestra el input y el output de la app en pocos segundos, y el resultado es el hook"
+      }
+    },
+    {
+      "id": "green_screen",
+      "label": "Green screen",
+      "definition": "Creator talks in front of a screenshot of the app, a post or a chart",
+      "signals": [
+        "creator cut out over a background image",
+        "pointing at the background"
+      ],
+      "counterexample": "Screen recording with only a voiceover is faceless_screen_recording",
+      "example": "Creator in front of her own spending chart from the app, reacting to it",
+      "es": {
+        "label": "Green screen",
+        "definition": "La creadora habla delante de una captura de la app, de un post o de un gráfico"
+      }
+    },
+    {
+      "id": "talking_head_story",
+      "label": "Talking head story",
+      "definition": "Storytime or confession to camera about a personal problem, with the app as part of the solution",
+      "signals": [
+        "face to camera",
+        "first person",
+        "problem first"
+      ],
+      "counterexample": "If the main point is a tip or a fact, it is educational_explainer",
+      "example": "'I failed my driving theory test twice, here is what changed'",
+      "es": {
+        "label": "Storytime a cámara",
+        "definition": "Storytime o confesión a cámara sobre un problema personal, con la app como parte de la solución"
+      }
+    },
+    {
+      "id": "educational_explainer",
+      "label": "Educational explainer",
+      "definition": "A tip or fact explained to camera or on a board, with the app as the tool",
+      "signals": [
+        "teaching tone",
+        "whiteboard or text overlays",
+        "'did you know'"
+      ],
+      "counterexample": "A personal confession is talking_head_story",
+      "example": "'Your phone has a hidden storage hog, here is how to find it'",
+      "es": {
+        "label": "Explicación educativa",
+        "definition": "Un tip o un dato explicado a cámara o en un pizarrón, con la app como herramienta"
+      }
+    },
+    {
+      "id": "pov_skit",
+      "label": "POV skit",
+      "definition": "Acted scene or POV with a twist, where the app solves the situation",
+      "signals": [
+        "'POV:' text",
+        "acting",
+        "two characters or a scenario"
+      ],
+      "counterexample": "A POV text over a real routine is native_integration",
+      "example": "'POV: your roommate eats your labeled leftovers again', then a shared-fridge app",
+      "es": {
+        "label": "Sketch POV",
+        "definition": "Escena actuada o POV con un giro, donde la app resuelve la situación"
+      }
+    },
+    {
+      "id": "native_integration",
+      "label": "Native integration",
+      "definition": "A creator's normal routine format (what I eat, day in my life) with the app inside it",
+      "signals": [
+        "routine format",
+        "app appears as one step",
+        "not scripted like an ad"
+      ],
+      "counterexample": "If the app is the center from second 0, it is demo_magic_moment",
+      "example": "'What I eat in a day' where each meal is logged in the app",
+      "es": {
+        "label": "Integración nativa",
+        "definition": "Un formato de rutina de la creadora (qué como, un día en mi vida) con la app adentro"
+      }
+    },
+    {
+      "id": "comment_reply",
+      "label": "Comment reply",
+      "definition": "Video reply to a comment, often 'what app is this?'",
+      "signals": [
+        "comment sticker on screen"
+      ],
+      "counterexample": "A stitch or duet of another video is not a comment reply",
+      "example": "Reply to 'which app did you use?' showing the app",
+      "es": {
+        "label": "Respuesta a comentario",
+        "definition": "Video que responde a un comentario, muchas veces '¿qué app es?'"
+      }
+    },
+    {
+      "id": "faceless_screen_recording",
+      "label": "Faceless screen recording",
+      "definition": "Only the screen or hands, with text or voiceover",
+      "signals": [
+        "no face",
+        "screen recording or hands on phone"
+      ],
+      "counterexample": "If a creator appears over the screen, it is green_screen",
+      "example": "Hands scrolling the app while text explains the trick",
+      "es": {
+        "label": "Grabación de pantalla sin cara",
+        "definition": "Solo la pantalla o las manos, con texto o voz en off"
+      }
+    },
+    {
+      "id": "founder_led",
+      "label": "Founder led",
+      "definition": "The founder tells the problem and why they built the app",
+      "signals": [
+        "'I built', 'I made this app'",
+        "founder identifies as maker"
+      ],
+      "counterexample": "A user telling their story is talking_head_story",
+      "example": "'I built this app because I kept losing my receipts'",
+      "es": {
+        "label": "Contado por el fundador",
+        "definition": "El fundador cuenta el problema y por qué hizo la app"
+      }
+    },
+    {
+      "id": "ai_avatar",
+      "label": "AI avatar",
+      "definition": "Synthetic presenter or digital clone delivers the message",
+      "signals": [
+        "lip sync artifacts",
+        "AI disclosure label"
+      ],
+      "counterexample": "A real creator with filters is not an AI avatar",
+      "example": "An avatar reading a script about a language app",
+      "es": {
+        "label": "Avatar con AI",
+        "definition": "Un presentador sintético o un clon digital da el mensaje"
+      }
+    },
+    {
+      "id": "text_dm_format",
+      "label": "Text or DM format",
+      "definition": "Chat, DM or notes on screen tell the story",
+      "signals": [
+        "message bubbles",
+        "notes app UI"
+      ],
+      "counterexample": "A real comment sticker is comment_reply",
+      "example": "A fake text thread where a friend recommends the app",
+      "es": {
+        "label": "Formato chat o DM",
+        "definition": "Un chat, un DM o notas en pantalla cuentan la historia"
+      }
+    },
+    {
+      "id": "app_output_showcase",
+      "label": "App output showcase",
+      "definition": "The video is something made with the app (an edit, a generated image or song, a drawing, a game level) and the app is credited in text or caption, without explaining how it works",
+      "signals": [
+        "'made with' or 'app:' in caption",
+        "template or trend hashtags",
+        "no input shown, only the result",
+        "often rides a trending audio"
+      ],
+      "counterexample": "If the input and the result are both shown, it is demo_magic_moment; if it teaches the steps, it is educational_explainer or faceless_screen_recording",
+      "example": "A trending photo edit set to a popular sound, with 'edited in [app]' in the caption",
+      "es": {
+        "label": "Muestra de lo que hace la app",
+        "definition": "El video es algo hecho con la app (una edición, una imagen o canción generada, un dibujo, un nivel de un juego) y la app aparece en el texto o el caption, sin explicar cómo funciona"
+      }
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Use only when no format fits. More than 10% of 'other' means the taxonomy needs a new candidate",
+      "signals": [],
+      "counterexample": null,
+      "example": null,
+      "es": {
+        "label": "Otro",
+        "definition": "Solo si ningún formato encaja. Más de 10% de 'other' indica que falta un candidato nuevo"
+      }
+    }
+  ],
+  "hooks": [
+    {
+      "id": "pain_callout",
+      "label": "Pain callout",
+      "definition": "Names a pain the viewer feels",
+      "templates": [
+        "I hate [TASK]",
+        "I used to struggle with [PROBLEM]"
+      ],
+      "es": {
+        "label": "Nombra un dolor",
+        "definition": "Nombra un dolor que siente quien mira",
+        "templates": [
+          "Odio [TAREA]",
+          "Antes me costaba muchísimo [PROBLEMA]"
+        ]
+      }
+    },
+    {
+      "id": "audience_callout",
+      "label": "Audience callout",
+      "definition": "Speaks to a specific group so they stop scrolling",
+      "templates": [
+        "As a [IDENTITY], here are my [N] rules",
+        "If you [SITUATION], watch this",
+        "This is your sign to [ACTION]"
+      ],
+      "es": {
+        "label": "Le habla a un público",
+        "definition": "Le habla a un grupo concreto para que deje de scrollear",
+        "templates": [
+          "Si eres [IDENTIDAD], estas son mis [N] reglas",
+          "Si [SITUACIÓN], mira esto",
+          "Esta es tu señal para [ACCIÓN]"
+        ]
+      }
+    },
+    {
+      "id": "curiosity_gap",
+      "label": "Curiosity gap",
+      "definition": "Promises something without revealing it",
+      "templates": [
+        "Nobody talks about this [THING]",
+        "I found out why [RESULT]"
+      ],
+      "es": {
+        "label": "Intriga",
+        "definition": "Promete algo sin revelarlo",
+        "templates": [
+          "Nadie habla de esto: [COSA]",
+          "Descubrí por qué [RESULTADO]"
+        ]
+      }
+    },
+    {
+      "id": "result_first",
+      "label": "Result first",
+      "definition": "Opens with the result or the before and after",
+      "templates": [
+        "Before and after [TIME] of [ACTION]",
+        "This is [RESULT] in [TIME]"
+      ],
+      "es": {
+        "label": "Primero el resultado",
+        "definition": "Abre con el resultado o con el antes y después",
+        "templates": [
+          "Antes y después de [TIEMPO] de [ACCIÓN]",
+          "Esto es [RESULTADO] en [TIEMPO]"
+        ]
+      }
+    },
+    {
+      "id": "pov_scenario",
+      "label": "POV scenario",
+      "definition": "Puts the viewer inside a situation",
+      "templates": [
+        "POV: you [SITUATION]"
+      ],
+      "es": {
+        "label": "Escenario POV",
+        "definition": "Pone a quien mira dentro de una situación",
+        "templates": [
+          "POV: [SITUACIÓN]"
+        ]
+      }
+    },
+    {
+      "id": "disbelief",
+      "label": "Disbelief",
+      "definition": "Surprise that something exists or that the viewer did not know it",
+      "templates": [
+        "Imagine [FEAR] when this literally exists",
+        "Why did nobody tell me about [THING]",
+        "[N] years of [ACTIVITY] and I only just found this"
+      ],
+      "es": {
+        "label": "No lo puedo creer",
+        "definition": "Sorpresa porque algo existe o porque quien mira no lo sabía",
+        "templates": [
+          "Imagina [MIEDO] cuando esto existe",
+          "¿Por qué nadie me dijo de [COSA]?",
+          "[N] años de [ACTIVIDAD] y apenas ahora descubro esto"
+        ]
+      }
+    },
+    {
+      "id": "interactive_rating",
+      "label": "Interactive rating",
+      "definition": "Asks the viewer to rate, choose or guess, which drives comments",
+      "templates": [
+        "Rate your [THING] from 1 to 10",
+        "Which one are you?",
+        "Can you guess [THING]?"
+      ],
+      "es": {
+        "label": "Pide puntuar, elegir o adivinar",
+        "definition": "Pide puntuar, elegir o adivinar, y eso genera comentarios",
+        "templates": [
+          "Puntúa tu [COSA] del 1 al 10",
+          "¿Cuál eres tú?",
+          "¿Adivinas [COSA]?"
+        ]
+      }
+    },
+    {
+      "id": "list_promise",
+      "label": "List promise",
+      "definition": "Promises N items",
+      "templates": [
+        "[N] apps that [BENEFIT]",
+        "[N] things I stopped doing"
+      ],
+      "es": {
+        "label": "Promete una lista",
+        "definition": "Promete N ítems",
+        "templates": [
+          "[N] apps que [BENEFICIO]",
+          "[N] cosas que dejé de hacer"
+        ]
+      }
+    },
+    {
+      "id": "contrarian",
+      "label": "Contrarian",
+      "definition": "Tells the viewer to stop doing something common",
+      "templates": [
+        "Stop using [X] to [TASK]",
+        "Don't [COMMON ACTION]"
+      ],
+      "es": {
+        "label": "A contracorriente",
+        "definition": "Le dice a quien mira que deje de hacer algo común",
+        "templates": [
+          "Deja de usar [X] para [TAREA]",
+          "No [ACCIÓN COMÚN]"
+        ]
+      }
+    },
+    {
+      "id": "how_to",
+      "label": "How-to promise",
+      "definition": "Promises to show how to get a specific result, usually a tutorial",
+      "templates": [
+        "How to [RESULT] in [TIME]",
+        "How I made [THING]"
+      ],
+      "es": {
+        "label": "Promete un cómo",
+        "definition": "Promete mostrar cómo lograr un resultado concreto, casi siempre un tutorial",
+        "templates": [
+          "Cómo [RESULTADO] en [TIEMPO]",
+          "Así hice [COSA]"
+        ]
+      }
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "definition": "Use only when no hook type fits",
+      "templates": [],
+      "es": {
+        "label": "Otro",
+        "definition": "Solo si ningún tipo encaja",
+        "templates": []
+      }
+    }
+  ]
+}

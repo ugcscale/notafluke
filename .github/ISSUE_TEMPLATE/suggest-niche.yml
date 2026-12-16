@@ -1,0 +1,26 @@
+name: Suggest a niche
+description: Keywords or an app category the weekly index should cover
+labels: [niche]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste links, handles or video IDs: links and @handles in issues are removed automatically. Describe the niche in words and the maintainers' scans pick it up.
+  - type: input
+    id: keywords
+    attributes:
+      label: Search keywords
+      placeholder: habit tracker app, budget app
+    validations:
+      required: true
+  - type: dropdown
+    id: market
+    attributes:
+      label: Market
+      options: [US, MX, BR, LATAM]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this niche
