@@ -20,6 +20,7 @@ A signal that cannot be measured is `n/a`, never 0. Comment intent ("what app is
 | --- | --- | --- | --- |
 | TikTok via ScrapeCreators | core | user's key | v0.x |
 | UGC Formats public API (ugcformats.com) | seeds for the weekly index: which TikTok posts of app brands to start from | free, no key, signed out (24 results a query), one request every 3 s; their terms of 2026-11-28 ask to use the API and to link back when results are shown | v0.1.1 |
+| TikTok keyword search via ScrapeCreators | seeds for the weekly index: a rotating set from a private keyword list (English, Spanish, Portuguese; proxy US, MX, BR), organic posts only, one per new account | maintainers' key, 1 credit a keyword | v0.1.1 |
 | Apple RSS top free and top paid (US, MX, BR) | store echo | official public JSON, twice a day | snapshots before launch |
 | iTunes Lookup `userRatingCount` | store echo for apps outside the top 100 | official API, about 20 calls per minute | snapshots before launch |
 | Instagram Reels via ScrapeCreators | cross-platform | user's key, about 3 credits per format | v1.0 |
@@ -27,7 +28,7 @@ A signal that cannot be measured is `n/a`, never 0. Comment intent ("what app is
 | TikTok comments via ScrapeCreators | intent descriptor | user's key, CLI only | v1.0 |
 | Meta Ad Library API | paid adoption | official, identity verification | after v1.0 |
 
-UGC Formats is used only to pick which posts to start from: their tags, breakdowns and transcripts are never stored or republished, no account or session is used, and the index credits them with a link. Never in code: libraries whose terms forbid scraping, automated access or AI agents (darkugc, Virlo pages), Google Play charts (blocked in robots.txt), Reddit, TikTok Commercial Content API (EU research only). Linking to their public pages is fine. No logged-in scraping, no cookies, no anti-bot circumvention. Store only numbers, never icons or screenshots. Comments are processed in memory; only counts per format are kept.
+UGC Formats is used only to pick which posts to start from: their tags, breakdowns and transcripts are never stored or republished, no account or session is used, and the index credits them with a link. Never in code: libraries whose terms forbid scraping, automated access or AI agents (darkugc, Virlo pages), Google Play charts (blocked in robots.txt), Reddit, TikTok Commercial Content API (EU research only), third-party scrapers of the TikTok ad library. Considered and left out for relevance: the TikTok popular videos feed (not limited to apps). Each week's sources and notes are published at /updates/. Linking to their public pages is fine. No logged-in scraping, no cookies, no anti-bot circumvention. Store only numbers, never icons or screenshots. Comments are processed in memory; only counts per format are kept.
 
 ## Store snapshots (before launch)
 

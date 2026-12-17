@@ -8,7 +8,7 @@ A row is a pattern, never a video: a format and hook type from [taxonomy/](taxon
 
 ## Where it comes from
 
-Each week the maintainers read the new rows of the public page ugcscale.app/hooks (TikTok videos that promote consumer apps) and recent app posts listed by [UGC Formats](https://www.ugcformats.com) through its public API, fetch each account's recent history through ScrapeCreators, score every video against its own account (HookScore), classify it and group the formats with the same code as `notafluke run`. Patterns under 3 independent units are not published.
+Each week the maintainers read the new rows of the public page ugcscale.app/hooks (TikTok videos that promote consumer apps), recent app posts listed by [UGC Formats](https://www.ugcformats.com) through its public API, and the results of a rotating set of TikTok keyword searches in English, Spanish and Portuguese, fetch each account's recent history through ScrapeCreators, score every video against its own account (HookScore), classify it and group the formats with the same code as `notafluke run`. Patterns under 3 independent units are not published.
 
 ## What it does not say
 

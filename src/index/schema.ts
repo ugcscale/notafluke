@@ -55,3 +55,32 @@ export type UnitsBucket = z.infer<typeof UnitsBucket>;
 export type ViewsRange = z.infer<typeof ViewsRange>;
 export type LiftRange = z.infer<typeof LiftRange>;
 export type FollowersRange = z.infer<typeof FollowersRange>;
+
+export const UPDATE_SCHEMA_VERSION = "update-0.1.0";
+
+/**
+ * What one weekly run looked at and changed, published next to the snapshot as
+ * data/updates/YYYY-WNN.json. Counts and pattern keys only: never an account, app, video or keyword.
+ */
+export const UpdateDoc = z.strictObject({
+  schema_version: z.literal(UPDATE_SCHEMA_VERSION),
+  week: z.string().regex(/^\d{4}-W\d{2}$/),
+  generated_at: z.string(),
+  /** Seed posts by source; null when the source was off that week. */
+  seeds: z.strictObject({
+    hooks_page: z.number().int().min(0).nullable(),
+    ugcformats: z.number().int().min(0).nullable(),
+    keyword_search: z.number().int().min(0).nullable(),
+  }),
+  /** Proxy countries the keyword searches ran from (US, MX, BR...). */
+  markets_searched: z.array(z.string().regex(/^[A-Z]{2}$/)).max(20),
+  accounts: z.number().int().min(0),
+  n_videos: z.number().int().min(0),
+  pattern_rows: z.number().int().min(0),
+  validated: z.number().int().min(0),
+  new_patterns: z.array(z.string().regex(/^[a-z_]+\.[a-z_]+\.(US|MX|BR|LATAM)$/)),
+  dropped_patterns: z.array(z.string().regex(/^[a-z_]+\.[a-z_]+\.(US|MX|BR|LATAM)$/)),
+  spent_usd: z.number().min(0).nullable(),
+  license: z.literal("CC-BY-4.0"),
+});
+export type UpdateDoc = z.infer<typeof UpdateDoc>;

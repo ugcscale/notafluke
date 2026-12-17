@@ -64,7 +64,7 @@ site/                        Starlight playbook (en at root, es/)
 skills/notafluke/            SKILL.md and references
 ```
 
-Data flow: keyword expansion per market, ScrapeCreators search then profile history, HookScore, text classification for all candidates, video classification only for promo outliers, clustering and the 3-account rule, reports. The weekly index is built by a cron job on the maintainers' server that runs this same CLI (`score --input`, `export --dump`) on the public hooks page ugcscale.app/hooks, recent app posts from the UGC Formats public API (seeds only, src/index/ugcformats.ts) and the maintainers' sheet exports, so the CLI and the index always produce the same scores.
+Data flow: keyword expansion per market, ScrapeCreators search then profile history, HookScore, text classification for all candidates, video classification only for promo outliers, clustering and the 3-account rule, reports. The weekly index is built by a cron job on the maintainers' server that runs this same CLI (`score --input`, `export --dump`) on the public hooks page ugcscale.app/hooks, recent app posts from the UGC Formats public API (seeds only, src/index/ugcformats.ts), a rotating set of TikTok keyword searches from a private list (seeds only, src/index/keywords.ts) and the maintainers' sheet exports, so the CLI and the index always produce the same scores. Each run also writes data/updates/YYYY-WNN.json (counts and pattern keys only), rendered with the maintainers' notes in site/updates/ at /updates/.
 
 ## Tech stack
 

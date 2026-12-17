@@ -11,7 +11,11 @@
 #   INDEX_DAYS (7): hooks page rows read this week   INDEX_WINDOW_DAYS (28): runs the dump adds up
 #   INDEX_UGCFORMATS (1): also start from UGC Formats posts (public API, src/index/ugcformats.ts)
 #   INDEX_UGCFORMATS_DAYS (21): their library is pulled weekly, so it lags a few days
-#   INDEX_UGCFORMATS_MAX (80): most viewed UGC Formats posts kept, so the week fits INDEX_MAX_USD
+#   INDEX_UGCFORMATS_MAX (50): most viewed UGC Formats posts kept, so the week fits INDEX_MAX_USD
+#   INDEX_KEYWORDS_FILE: private keyword list (category,keyword[,region]) for TikTok keyword search
+#                        (src/index/keywords.ts); unset or missing = source off
+#   INDEX_KEYWORDS_PER_WEEK (30): keywords searched each week, rotating, 1 credit each
+#   INDEX_KEYWORDS_MAX (30): new accounts kept from keyword search
 #   INDEX_MAX_USD (1.50)  INDEX_REPO (ugcscale/notafluke)  INDEX_STATE (/state)
 #   INDEX_DRY_RUN=1  build the dump and stop before git (for the first runs and for tests)
 set -euo pipefail
@@ -38,15 +42,26 @@ FEED_HEADER=()
 [ -n "${HOOKS_FEED_HEADER:-}" ] && FEED_HEADER=(-H "$HOOKS_FEED_HEADER")
 curl -fsS --max-time 60 "${FEED_HEADER[@]}" "$HOOKS_FEED_URL" -o "$WORK/hooks.json"
 SINCE="$(date -u -d "-${DAYS} days" +%Y-%m-%dT%H:%M:%SZ)"
-SEEDS="$WORK/hooks.json"
+STATS="$WORK/stats.json"
+USINCE="$SINCE"
+[ "${INDEX_UGCFORMATS:-1}" = "1" ] && USINCE="$(date -u -d "-${INDEX_UGCFORMATS_DAYS:-21} days" +%Y-%m-%dT%H:%M:%SZ)"
 if [ "${INDEX_UGCFORMATS:-1}" = "1" ]; then
-  USINCE="$(date -u -d "-${INDEX_UGCFORMATS_DAYS:-21} days" +%Y-%m-%dT%H:%M:%SZ)"
   node --experimental-strip-types --no-warnings scripts/ugcformats-seeds.ts \
     --feed "$WORK/hooks.json" --feed-since "$SINCE" --since "$USINCE" --out "$WORK/seeds.json" \
-    --max "${INDEX_UGCFORMATS_MAX:-80}"
-  SEEDS="$WORK/seeds.json"
-  SINCE="$USINCE"
+    --max "${INDEX_UGCFORMATS_MAX:-50}" --stats "$STATS"
+else
+  # the feed alone, as seeds
+  node -e 'const f=require(process.argv[1]);const s=Date.parse(process.argv[2]);const h=(f.hooks||[]).filter(x=>Date.parse(x.date)>=s);require("fs").writeFileSync(process.argv[3],JSON.stringify({hooks:h}));require("fs").writeFileSync(process.argv[4],JSON.stringify({hooks_page:h.length}))' \
+    "$WORK/hooks.json" "$SINCE" "$WORK/seeds.json" "$STATS"
 fi
+if [ -n "${INDEX_KEYWORDS_FILE:-}" ] && [ -f "${INDEX_KEYWORDS_FILE}" ]; then
+  node --experimental-strip-types --no-warnings scripts/keyword-seeds.ts \
+    --in "$WORK/seeds.json" --out "$WORK/seeds.json" --keywords "$INDEX_KEYWORDS_FILE" \
+    --since "$(date -u -d '-7 days' +%Y-%m-%dT%H:%M:%SZ)" --week "$(date -u +%V)" \
+    --n "${INDEX_KEYWORDS_PER_WEEK:-30}" --max "${INDEX_KEYWORDS_MAX:-30}" --stats "$STATS"
+fi
+SEEDS="$WORK/seeds.json"
+SINCE="$USINCE"
 
 # the database lives in the state volume so classifications are cached from week to week
 node dist/cli.mjs run --seeds-from "$SEEDS" --since "$SINCE" \
@@ -55,6 +70,10 @@ node dist/cli.mjs run --seeds-from "$SEEDS" --since "$SINCE" \
 
 node dist/cli.mjs export --dump --days "$WINDOW" --db "$STATE/index.sqlite" --out "$WORK/dump.json"
 WEEK="$(node -p "require('$WORK/dump.json').week")"
+# what the week looked at and what changed against the previous snapshot (counts and pattern keys)
+node --experimental-strip-types --no-warnings scripts/weekly-update.ts --dump "$WORK/dump.json" \
+  --snapshots data/snapshots --seeds "$SEEDS" --stats "$STATS" --db "$STATE/index.sqlite" \
+  --out "data/updates/${WEEK}.json" --summary "$WORK/summary.txt"
 mkdir -p data/snapshots
 cp "$WORK/dump.json" "data/snapshots/${WEEK}.json"
 cp "$WORK/dump.json" data/latest.json
@@ -73,11 +92,12 @@ BRANCH="index/${WEEK}"
 git config user.name "notafluke-index"
 git config user.email "notafluke-index@users.noreply.github.com"
 git checkout -q -b "$BRANCH"
-git add data/snapshots data/latest.json site/src/content/docs
+git add data/snapshots data/updates data/latest.json site/src/content/docs
 git commit -q -s -m "data: index ${WEEK}"
 git push -q origin "$BRANCH"
 ROWS="$(node -p "require('$WORK/dump.json').rows.length")"
-BODY="Weekly index ${WEEK}: ${ROWS} pattern rows, built from the runs of the last ${WINDOW} days. Passed check-public. Merge by hand after the re-identification check (the sample is on the server)."
+SUMMARY="$(cat "$WORK/summary.txt")"
+BODY="Weekly index ${WEEK}: ${ROWS} pattern rows, built from the runs of the last ${WINDOW} days. ${SUMMARY} Passed check-public. Merge by hand after the re-identification check (the sample is on the server)."
 curl -fsS -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" \
   "https://api.github.com/repos/${REPO}/pulls" \
   -d "$(node -e 'console.log(JSON.stringify({title: process.argv[1], head: process.argv[2], base: "main", body: process.argv[3]}))' "data: index ${WEEK}" "$BRANCH" "$BODY")" \
