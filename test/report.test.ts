@@ -41,7 +41,7 @@ describe("report files", () => {
     for (const name of ["report.md", "report.json", "formats.csv"])
       expect(f[name]).not.toMatch(/ugcscale|ugcraid|utm_/i);
     expect(f["report.html"]).not.toMatch(
-      /https?:\/\/(?!ugcscale\.app\/notafluke\?utm_source=notafluke&amp;utm_medium=report|www\.tiktok\.com(\/player\/v1\/|;))/,
+      /https?:\/\/(?!ugcscale\.app\/how-it-works\?utm_source=notafluke&amp;utm_medium=report|www\.tiktok\.com(\/player\/v1\/|;))/,
     );
     expect(JSON.parse(f["report.json"] as string).schema_version).toBe(REPORT_SCHEMA_VERSION);
     expect(f["formats.csv"]?.split("\n")[0]).toBe(
@@ -90,7 +90,7 @@ describe("report files", () => {
 describe("CTA and brief", () => {
   it("builds the link with lowercase UTMs", () => {
     const u = new URL(buildCtaUrl("report", "Run Report", "POV_skit.pov_scenario"));
-    expect(u.origin + u.pathname).toBe("https://ugcscale.app/notafluke");
+    expect(u.origin + u.pathname).toBe("https://ugcscale.app/how-it-works");
     expect(Object.fromEntries(u.searchParams)).toEqual({
       utm_source: "notafluke",
       utm_medium: "report",
