@@ -19,6 +19,17 @@ export default defineConfig({
         es: { label: "Español", lang: "es" },
       },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/ugcscale/notafluke" }],
+      // Cloudflare Web Analytics: page views without cookies (PRIVACY.md). The token is public.
+      head: [
+        {
+          tag: "script",
+          attrs: {
+            type: "module",
+            src: "https://static.cloudflareinsights.com/beacon.min.js",
+            "data-cf-beacon": '{"token": "581ae7127e4e4bed9d9a4e610989889b"}',
+          },
+        },
+      ],
       components: { Footer: "./src/components/Footer.astro" },
       sidebar: [
         { label: "Start here", translations: { es: "Empieza aquí" }, slug: "start-here" },
