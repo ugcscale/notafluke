@@ -5,7 +5,7 @@
   "folders": ["site/src/content/docs", "docs/spec"],
   "excludeFolders": ["site/src/content/docs/es", "data", "src", "test", "fixtures"],
   "rules": [
-    "The MCP server is installed pinned: npx -y notafluke@0.1.0 mcp",
+    "The MCP server is installed pinned: npx -y notafluke@0.1.1 mcp",
     "Scans of a niche print a cost estimate before any paid call (notafluke run --dry-run)",
     "Format status (validated, single_app, candidate) is reported as the tools return it",
     "Index results carry no handles, video links or IDs",

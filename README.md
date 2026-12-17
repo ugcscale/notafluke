@@ -11,8 +11,8 @@ We built notafluke because our own campaigns kept teaching us the same thing: on
 ## Quick start (no keys)
 
 ```bash
-npx -y notafluke@0.1.0 demo                             # synthetic data, no network, under 60 s
-claude mcp add notafluke -- npx -y notafluke@0.1.0 mcp  # 5 read-only tools: public index or your local scans
+npx -y notafluke@0.1.1 demo                             # synthetic data, no network, under 60 s
+claude mcp add notafluke -- npx -y notafluke@0.1.1 mcp  # 5 read-only tools: public index or your local scans
 ```
 
 Claude Code plugin: `/plugin marketplace add ugcscale/notafluke`, then `/plugin install notafluke@notafluke`. Scanning your own niche uses your ScrapeCreators and OpenRouter keys and shows the cost first (`notafluke run "<keyword>" --dry-run`).
