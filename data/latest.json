@@ -1,0 +1,46 @@
+{
+  "schema_version": "index-0.1.0",
+  "kind": "dump",
+  "week": "2026-W51",
+  "generated_at": "2026-12-16T21:11:19Z",
+  "scorer_version": "0.3.0+cb9cea48",
+  "model": "google/gemini-3.1-flash-lite",
+  "prompt_version": "p1+8d7a9ad7",
+  "taxonomy_version": "t0+fada0961",
+  "n_videos": 131,
+  "license": "CC-BY-4.0",
+  "rows": [
+    {
+      "pattern_key": "talking_head_story.pain_callout.US",
+      "format_id": "talking_head_story.pain_callout",
+      "format": "talking_head_story",
+      "hook_type": "pain_callout",
+      "market": "US",
+      "week": "2026-W51",
+      "status": "validated",
+      "units_bucket": "3",
+      "tried_bucket": "4",
+      "apps": 2,
+      "app_names": [
+        "No Contact",
+        "followpeek"
+      ],
+      "app_categories": [
+        "dating_social",
+        "health_fitness",
+        "utilities"
+      ],
+      "views_range": "500k-1M",
+      "lift_range": "100x+",
+      "followers_range": "1k-10k",
+      "hook_template": null,
+      "paid_disclosure": false,
+      "provenance": "index",
+      "verification": "unverified",
+      "sources": {
+        "scans": 1
+      },
+      "discovered_by": null
+    }
+  ]
+}

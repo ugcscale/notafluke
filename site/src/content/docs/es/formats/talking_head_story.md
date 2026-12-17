@@ -29,7 +29,6 @@ Un video corto, en general de 7 a 15 segundos, de una persona real que habla a c
 <!-- gen:start hooks -->
 - Odio [TAREA] (`pain_callout`)
 - Antes me costaba muchísimo [PROBLEMA] (`pain_callout`)
-- Si eres [IDENTIDAD], estas son mis [N] reglas (`audience_callout`)
 <!-- gen:end -->
 
 ## Brief en 5 líneas
@@ -47,7 +46,11 @@ El índice no publica videos sueltos. Los ejemplos se suman acá desde una seman
 ## Datos en vivo
 
 <!-- gen:start data -->
-Todavía sin datos: el índice público no tiene ninguna semana con este formato en 3 o más cuentas independientes.
+Datos al 2026-W51, del índice de notafluke (CC BY 4.0). Solo patrones en 3 o más cuentas independientes, números en rangos.
+
+| Patrón | Estado | Unidades con hit | Unidades que lo probaron | Apps | Views | Lift |
+| --- | --- | --- | --- | --- | --- | --- |
+| `talking_head_story.pain_callout` (US) | validated | 3 | 4 | 2 | 500k-1M | 100x+ |
 <!-- gen:end -->
 
 ## Errores

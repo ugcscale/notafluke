@@ -61,4 +61,8 @@ description: "Todos los formatos de la taxonomía, con lo que los define y lo qu
 
 ## Datos en vivo
 
-Todavía sin datos: el índice público no tiene ninguna semana con este formato en 3 o más cuentas independientes.
+Datos al 2026-W51, del índice de notafluke (CC BY 4.0). Solo patrones en 3 o más cuentas independientes, números en rangos.
+
+| Patrón | Estado | Unidades con hit | Unidades que lo probaron | Apps | Views | Lift |
+| --- | --- | --- | --- | --- | --- | --- |
+| `talking_head_story.pain_callout` (US) | validated | 3 | 4 | 2 | 500k-1M | 100x+ |

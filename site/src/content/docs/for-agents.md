@@ -68,4 +68,4 @@ It does not post, download or re-host videos, generate AI video, read TikTok Ads
 
 ## Freshness
 
-No snapshot published yet. A new snapshot is added once a week and old ones are never rewritten. Each one names its scorer, model, prompt and taxonomy versions.
+Newest snapshot: 2026-W51. A new snapshot is added once a week and old ones are never rewritten. Each one names its scorer, model, prompt and taxonomy versions.

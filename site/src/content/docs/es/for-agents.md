@@ -70,4 +70,4 @@ No publica, no descarga ni vuelve a subir videos, no genera video con IA, no lee
 
 ## Actualización
 
-Todavía no hay ningún snapshot publicado. Se suma un snapshot por semana y los anteriores no se reescriben. Cada uno indica las versiones de scorer, modelo, prompt y taxonomía.
+Último snapshot: 2026-W51. Se suma un snapshot por semana y los anteriores no se reescriben. Cada uno indica las versiones de scorer, modelo, prompt y taxonomía.
