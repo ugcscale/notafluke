@@ -3,6 +3,8 @@ title: "Hooks"
 description: "Every hook type in the taxonomy: what the first 3 seconds do, with templates to adapt."
 ---
 
+Download the whole library as [hooks.json](/taxonomy/hooks.json) or [hooks.csv](/taxonomy/hooks.csv) (CC BY 4.0). Seen a hook that works and is missing here? [Propose it](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml).
+
 ## Pain callout
 
 `pain_callout`: Names a pain the viewer feels

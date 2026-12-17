@@ -1,0 +1,65 @@
+name: Propose a hook or a format
+description: A hook type or format the taxonomy is missing, described in words. No code needed.
+labels: [taxonomy]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe it in your own words. Please do not paste links, @handles, video IDs or real captions: links and @handles in issues are removed automatically. Templates use [SLOTS], like "I hate [TASK]".
+
+        It goes into the taxonomy once the maintainers' scans find it on 3 or more independent accounts from 2 or more apps. Accepted proposals are credited in the README.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it
+      options:
+        - A hook (what happens in the first 3 seconds)
+        - A format (the shape of the whole video)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Short name
+      placeholder: Quiz opening
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What is said, shown or written on screen. For a format, how the whole video is built.
+    validations:
+      required: true
+  - type: textarea
+    id: templates_en
+    attributes:
+      label: One to three templates in English
+      placeholder: Only 1 in 10 people get this right about [TOPIC]
+    validations:
+      required: true
+  - type: textarea
+    id: templates_es
+    attributes:
+      label: The same templates in Spanish (optional)
+      placeholder: Solo 1 de cada 10 personas acierta esto sobre [TEMA]
+  - type: dropdown
+    id: seen
+    attributes:
+      label: On how many different accounts have you seen it
+      options:
+        - 1 or 2
+        - 3 to 5
+        - 6 or more
+    validations:
+      required: true
+  - type: input
+    id: apps
+    attributes:
+      label: What kind of apps use it (categories, not names)
+      placeholder: habit trackers, budgeting apps
+  - type: dropdown
+    id: market
+    attributes:
+      label: Market
+      options: [US, MX, BR, LATAM, Other]

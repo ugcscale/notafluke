@@ -49,11 +49,13 @@ Draft a creator brief. Draft a neutral brief for real creators to film one forma
 
 | Qué | URL |
 | --- | --- |
-| Último snapshot | https://notafluke.ugcscale.app/index/latest.json (espejo: https://raw.githubusercontent.com/ugcscale/notafluke/main/data/latest.json) |
+| Último snapshot | https://notafluke.ugcscale.app/index/latest.json (espejo: https://raw.githubusercontent.com/ugcscale/notafluke/main/data/latest.json), en CSV: https://notafluke.ugcscale.app/index/latest.csv |
 | Una semana | https://notafluke.ugcscale.app/index/snapshots/YYYY-WNN.json |
 | RSS | https://notafluke.ugcscale.app/index/feed.xml |
 | OpenAPI | https://notafluke.ugcscale.app/openapi.yaml |
 | JSON Schema | https://github.com/ugcscale/notafluke/blob/main/data/schema/index-0.1.0.json |
+| Biblioteca de hooks | https://notafluke.ugcscale.app/taxonomy/hooks.json y https://notafluke.ugcscale.app/taxonomy/hooks.csv |
+| Formatos | https://notafluke.ugcscale.app/taxonomy/formats.json |
 | Playbook en texto | https://notafluke.ugcscale.app/llms.txt y https://notafluke.ugcscale.app/llms-full.txt |
 
 ## Definiciones

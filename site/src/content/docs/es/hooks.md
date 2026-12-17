@@ -3,6 +3,8 @@ title: "Hooks"
 description: "Todos los tipos de hook de la taxonomía: qué hacen los primeros 3 segundos, con plantillas para adaptar."
 ---
 
+Descarga la biblioteca completa en [hooks.json](/taxonomy/hooks.json) o [hooks.csv](/taxonomy/hooks.csv) (CC BY 4.0). ¿Viste un hook que funciona y no está aquí? [Propónlo](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml).
+
 ## Nombra un dolor
 
 `pain_callout`: Nombra un dolor que siente quien mira

@@ -8,6 +8,12 @@ Gracias por ayudar. Todo es abierto: el código con licencia MIT, la documentaci
 - Nunca agregues links de TikTok, handles, IDs de videos, captions reales ni API keys al código, a los fixtures, a la documentación o a los issues. Los fixtures son sintéticos.
 - Para pedir que se saque una app o una cuenta se escribe por email ([PRIVACY.md](https://github.com/ugcscale/notafluke/blob/main/PRIVACY.md)), nunca por un issue.
 
+## Propón un hook sin código
+
+¿Viste un hook o un formato que funciona y no está en la taxonomía? Usa el [formulario para proponer](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml): descríbelo con tus palabras y suma de una a tres plantillas con [HUECOS]. Los mantenedores lo comparan con los scans semanales y entra cuando aparece en 3 o más cuentas independientes de 2 o más apps. Las propuestas aceptadas llevan crédito en el README.
+
+Para sumarlo tú, edita `taxonomy/hooks.yaml` (o `formats.yaml`) con una plantilla en inglés y otra en español, corre `npm run check-taxonomy` y abre un pull request.
+
 ## Tipos de pull request
 
 | Tipo | Dónde | Qué revisamos |
