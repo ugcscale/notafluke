@@ -67,4 +67,4 @@ Issues and pull requests are welcome, signed off under the [DCO](https://develop
 
 ## Work with UGC Scale
 
-Maintained by UGC Scale. Want this format filmed by real creators at scale? [ugcscale.app](https://ugcscale.app/notafluke?utm_source=notafluke&utm_medium=readme&utm_campaign=work-with-ugc-scale). Smaller budget: UGC Raid.
+Maintained by UGC Scale. Want this format filmed by real creators at scale? [ugcscale.app](https://ugcscale.app/how-it-works?utm_source=notafluke&utm_medium=readme&utm_campaign=work-with-ugc-scale). Smaller budget: UGC Raid.
