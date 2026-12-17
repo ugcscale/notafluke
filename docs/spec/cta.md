@@ -4,7 +4,7 @@ The project is maintained by the team behind UGC Scale. The affiliation is decla
 
 ## The only commercial link
 
-- Destination: `https://ugcscale.app/how-it-works` until `https://ugcscale.app/notafluke` exists; then switch `DEFAULT_CTA` and the README link. The landing routes larger budgets to UGC Scale and small budgets to UGC Raid
+- Destination: `https://ugcscale.app/notafluke` (live since 2026-12-17). The landing routes larger budgets to UGC Scale and small budgets to UGC Raid
 - UTMs, lowercase: `utm_source=notafluke`, `utm_medium=report|readme|playbook|digest`, `utm_campaign=<feature or page>`, `utm_content=<format id or language>`
 - Built by `buildCtaUrl(medium, campaign, content)` in `src/core/cta.ts`. Destination and UTMs are configurable
 

@@ -3,7 +3,7 @@ export interface CtaConfig {
   destination: string;
 }
 
-export const DEFAULT_CTA: CtaConfig = { destination: "https://ugcscale.app/how-it-works" };
+export const DEFAULT_CTA: CtaConfig = { destination: "https://ugcscale.app/notafluke" };
 
 export type CtaMedium = "report" | "readme" | "playbook" | "digest";
 
