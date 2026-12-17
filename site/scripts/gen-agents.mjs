@@ -49,6 +49,79 @@ for (const f of snaps) cpSync(join(snapDir, f), join(out, "snapshots", f));
 if (existsSync(join(repo, "data", "latest.json")))
   cpSync(join(repo, "data", "latest.json"), join(out, "latest.json"));
 
+// CSV twins for spreadsheets: the newest snapshot, and the taxonomy (CC BY 4.0, like the JSON)
+const cell = (v) => {
+  const s = Array.isArray(v) ? v.join("; ") : v === null || v === undefined ? "" : String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+const csv = (head, rows) => `${[head, ...rows].map((r) => r.map(cell).join(",")).join("\n")}\n`;
+const INDEX_COLS = [
+  "week",
+  "format_id",
+  "format",
+  "hook_type",
+  "market",
+  "status",
+  "units_bucket",
+  "tried_bucket",
+  "apps",
+  "app_names",
+  "app_categories",
+  "views_range",
+  "lift_range",
+  "followers_range",
+];
+if (existsSync(join(repo, "data", "latest.json"))) {
+  const L = JSON.parse(readFileSync(join(repo, "data", "latest.json"), "utf8"));
+  writeFileSync(
+    join(out, "latest.csv"),
+    csv(
+      INDEX_COLS,
+      L.rows.map((r) => INDEX_COLS.map((c) => r[c])),
+    ),
+  );
+}
+const TAX = JSON.parse(readFileSync(join(repo, "src/generated/taxonomy.json"), "utf8"));
+const taxOut = join(pub, "taxonomy");
+rmSync(taxOut, { recursive: true, force: true });
+mkdirSync(taxOut, { recursive: true });
+const taxMeta = { license: "CC-BY-4.0", source: `${REPO}/tree/main/taxonomy` };
+writeFileSync(
+  join(taxOut, "hooks.json"),
+  `${JSON.stringify({ ...taxMeta, hooks: TAX.hooks }, null, 2)}\n`,
+);
+writeFileSync(
+  join(taxOut, "formats.json"),
+  `${JSON.stringify({ ...taxMeta, formats: TAX.formats }, null, 2)}\n`,
+);
+writeFileSync(
+  join(taxOut, "hooks.csv"),
+  csv(
+    [
+      "hook_type",
+      "label_en",
+      "label_es",
+      "definition_en",
+      "definition_es",
+      "template_en",
+      "template_es",
+    ],
+    TAX.hooks
+      .filter((h) => h.id !== "other")
+      .flatMap((h) =>
+        h.templates.map((t, i) => [
+          h.id,
+          h.label,
+          h.es.label,
+          h.definition,
+          h.es.definition,
+          t,
+          h.es.templates[i] ?? "",
+        ]),
+      ),
+  ),
+);
+
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const items = snaps
   .map((f) => JSON.parse(readFileSync(join(snapDir, f), "utf8")))
@@ -126,6 +199,15 @@ paths:
                 $ref: "${REPO}/raw/main/data/schema/index-0.1.0.json"
         "404":
           description: No snapshot for that week
+  /latest.csv:
+    get:
+      summary: The newest weekly snapshot as CSV, one row per pattern
+      operationId: getLatestCsv
+      responses:
+        "200":
+          description: CSV with a header row
+          content:
+            text/csv: {}
   /feed.xml:
     get:
       summary: RSS, one item per weekly snapshot
@@ -176,11 +258,13 @@ ${tools}
 
 | What | URL |
 | --- | --- |
-| Newest snapshot | ${SITE}/index/latest.json (mirror: ${RAW_LATEST}) |
+| Newest snapshot | ${SITE}/index/latest.json (mirror: ${RAW_LATEST}), as CSV: ${SITE}/index/latest.csv |
 | One week | ${SITE}/index/snapshots/YYYY-WNN.json |
 | RSS | ${SITE}/index/feed.xml |
 | OpenAPI | ${SITE}/openapi.yaml |
 | JSON Schema | ${REPO}/blob/main/data/schema/index-0.1.0.json |
+| Hook library | ${SITE}/taxonomy/hooks.json and ${SITE}/taxonomy/hooks.csv |
+| Formats | ${SITE}/taxonomy/formats.json |
 | Playbook as text | ${SITE}/llms.txt and ${SITE}/llms-full.txt |
 
 ## Definitions
@@ -232,11 +316,13 @@ ${tools}
 
 | Qué | URL |
 | --- | --- |
-| Último snapshot | ${SITE}/index/latest.json (espejo: ${RAW_LATEST}) |
+| Último snapshot | ${SITE}/index/latest.json (espejo: ${RAW_LATEST}), en CSV: ${SITE}/index/latest.csv |
 | Una semana | ${SITE}/index/snapshots/YYYY-WNN.json |
 | RSS | ${SITE}/index/feed.xml |
 | OpenAPI | ${SITE}/openapi.yaml |
 | JSON Schema | ${REPO}/blob/main/data/schema/index-0.1.0.json |
+| Biblioteca de hooks | ${SITE}/taxonomy/hooks.json y ${SITE}/taxonomy/hooks.csv |
+| Formatos | ${SITE}/taxonomy/formats.json |
 | Playbook en texto | ${SITE}/llms.txt y ${SITE}/llms-full.txt |
 
 ## Definiciones

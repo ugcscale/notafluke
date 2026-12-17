@@ -96,13 +96,15 @@ writeFileSync(
 );
 
 // 2. validated formats this week: hits over units
-const rows = dump.rows.filter((r) => r.status === "validated").slice(0, 6);
+const validated = dump.rows.filter((r) => r.status === "validated");
+const rows = validated.slice(0, 6);
+const days = Number(arg("days", "120"));
 images.push("2-validated-formats.svg");
 writeFileSync(
   join(outDir, "2-validated-formats.svg"),
   svg(
-    `${rows.length} validated format${rows.length === 1 ? "" : "s"} in ${dump.week}`,
-    `Units that hit over units that tried, from ${dump.n_videos} classified app promos`,
+    `${validated.length} validated format${validated.length === 1 ? "" : "s"}${validated.length > rows.length ? ` (top ${rows.length} shown)` : ""}`,
+    `Units that hit over units that tried, from ${dump.n_videos} classified app promos in the ${days} days to ${day(asOf)}`,
     rows
       .map((r, i) => {
         const y = 210 + i * 70;
@@ -111,12 +113,14 @@ writeFileSync(
       })
       .join("\n") ||
       `<text x="60" y="300" font-family="system-ui, sans-serif" font-size="28">No validated format this week</text>`,
-    `notafluke index ${dump.week}, CC BY 4.0. Ranges only; no handles or links.`,
+    `notafluke, CC BY 4.0. Validated: 3+ independent accounts from 2+ apps. Ranges only; no handles or links.`,
   ),
 );
 
-// 3. a cut with n >= 10 per group: markets if 2+ qualify, else app categories
-const cut = Object.keys(byMarket).length >= 2 ? ["market", byMarket] : ["app category", byCategory];
+// 3. a cut with n >= 10 per group: markets if 2+ known ones qualify, else app categories
+const knownMarkets = Object.fromEntries(Object.entries(byMarket).filter(([k]) => k !== "unknown"));
+const cut =
+  Object.keys(knownMarkets).length >= 2 ? ["market", knownMarkets] : ["app category", byCategory];
 const cutRows = Object.entries(cut[1] as Record<string, ReturnType<typeof flukeRate>>)
   .sort((a, b) => b[1].n - a[1].n)
   .slice(0, 6)

@@ -48,6 +48,49 @@ const L = {
       "Every hook type in the taxonomy: what the first 3 seconds do, with templates to adapt.",
     ],
     contribute: ["Contribute", "How to add a fix, a format, a playbook page or a translation."],
+    openData: [
+      "Open data",
+      "Download the weekly index and the hook library as JSON or CSV, free under CC BY 4.0.",
+    ],
+    openDataBody: `The weekly index and the hook library are free to download and reuse under CC BY 4.0. No sign-up and no keys. Credit: "notafluke, https://github.com/ugcscale/notafluke".
+
+## Downloads
+
+| What | JSON | CSV |
+| --- | --- | --- |
+| Weekly index, newest week | [latest.json](/index/latest.json) | [latest.csv](/index/latest.csv) |
+| Hook library: types and templates in English and Spanish | [hooks.json](/taxonomy/hooks.json) | [hooks.csv](/taxonomy/hooks.csv) |
+| Formats | [formats.json](/taxonomy/formats.json) | |
+
+Every past week stays at \`/index/snapshots/YYYY-WNN.json\` and is never rewritten. New weeks arrive by RSS: [feed.xml](/index/feed.xml).
+
+## Open it in a spreadsheet
+
+In Google Sheets, type this in cell A1:
+
+\`\`\`
+=IMPORTDATA("https://notafluke.ugcscale.app/index/latest.csv")
+\`\`\`
+
+In Excel, use Data, From Web, with the same address.
+
+## Read it from code or an agent
+
+\`\`\`sh
+curl -s https://notafluke.ugcscale.app/index/latest.json
+\`\`\`
+
+An agent can read the same data through the MCP server: [For agents](/for-agents/).
+
+## What a row says
+
+Each row is a format and hook pair in one market that hit on 3 or more independent accounts. It is \`validated\` when those accounts promote 2 or more apps. Views, lift and followers come in ranges. There are never handles, video links, IDs or captions. How it is built: [Method](/method/).
+
+## Add to it
+
+Seen a hook or a format that works and is missing? [Propose it](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml) in a short form, no code needed, or edit \`taxonomy/hooks.yaml\` in a pull request ([Contribute](/contribute/)).`,
+    hooksIntro:
+      "Download the whole library as [hooks.json](/taxonomy/hooks.json) or [hooks.csv](/taxonomy/hooks.csv) (CC BY 4.0). Seen a hook that works and is missing here? [Propose it](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml).",
     format: "Format",
     definition: "Definition",
     signals: "Signals",
@@ -82,6 +125,49 @@ Code MIT. Docs and data CC BY 4.0. Credit: "notafluke, https://github.com/ugcsca
       "Contribuir",
       "Cómo sumar un arreglo, un formato, una página del playbook o una traducción.",
     ],
+    openData: [
+      "Datos abiertos",
+      "Descarga el índice semanal y la biblioteca de hooks en JSON o CSV, gratis con CC BY 4.0.",
+    ],
+    openDataBody: `El índice semanal y la biblioteca de hooks se pueden descargar y reutilizar gratis con licencia CC BY 4.0. Sin registro y sin claves. Crédito: "notafluke, https://github.com/ugcscale/notafluke".
+
+## Descargas
+
+| Qué | JSON | CSV |
+| --- | --- | --- |
+| Índice semanal, última semana | [latest.json](/index/latest.json) | [latest.csv](/index/latest.csv) |
+| Biblioteca de hooks: tipos y plantillas en inglés y español | [hooks.json](/taxonomy/hooks.json) | [hooks.csv](/taxonomy/hooks.csv) |
+| Formatos | [formats.json](/taxonomy/formats.json) | |
+
+Cada semana anterior queda en \`/index/snapshots/AAAA-WNN.json\` y nunca se reescribe. Las semanas nuevas llegan por RSS: [feed.xml](/index/feed.xml).
+
+## Ábrelo en una planilla
+
+En Google Sheets, escribe esto en la celda A1:
+
+\`\`\`
+=IMPORTDATA("https://notafluke.ugcscale.app/index/latest.csv")
+\`\`\`
+
+En Excel, usa Datos, Desde la web, con la misma dirección.
+
+## Léelo desde código o desde un agente
+
+\`\`\`sh
+curl -s https://notafluke.ugcscale.app/index/latest.json
+\`\`\`
+
+Un agente puede leer los mismos datos con el servidor MCP: [Para agentes](/es/for-agents/).
+
+## Qué dice cada fila
+
+Cada fila es un par de formato y hook en un mercado que pegó en 3 o más cuentas independientes. Queda \`validated\` cuando esas cuentas promocionan 2 o más apps. Las views, el lift y los seguidores van en rangos. Nunca hay handles, links de videos, IDs ni captions. Cómo se arma: [Método](/es/method/).
+
+## Suma lo tuyo
+
+¿Viste un hook o un formato que funciona y no está? [Propónlo](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml) en un formulario corto, sin código, o edita \`taxonomy/hooks.yaml\` en un pull request ([Contribuir](/es/contribute/)).`,
+    hooksIntro:
+      "Descarga la biblioteca completa en [hooks.json](/taxonomy/hooks.json) o [hooks.csv](/taxonomy/hooks.csv) (CC BY 4.0). ¿Viste un hook que funciona y no está aquí? [Propónlo](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml).",
     format: "Formato",
     definition: "Definición",
     signals: "Señales",
@@ -147,6 +233,7 @@ for (const lang of ["en", "es"]) {
   writeFileSync(
     path(lang, "hooks"),
     fm(...t.hooks) +
+      `${t.hooksIntro}\n\n` +
       TAX.hooks
         .filter((h) => h.id !== "other")
         .map(
@@ -170,6 +257,7 @@ for (const lang of ["en", "es"]) {
       "](https://github.com/ugcscale/notafluke/blob/main/$1)",
     );
   writeFileSync(path(lang, "contribute"), fm(...t.contribute) + contributing);
+  writeFileSync(path(lang, "open-data"), `${fm(...t.openData)}${t.openDataBody}\n`);
 
   // blocks inside hand-written pages
   for (const f of formats) {

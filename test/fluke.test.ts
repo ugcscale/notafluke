@@ -50,4 +50,17 @@ describe("fluke rate", () => {
     );
     expect(flukeBy(vs, "2026-12-01T00:00:00Z", (x) => x.market)).toEqual({});
   });
+
+  it("judges repetition on every video when cutting by group", () => {
+    // 10 education outliers whose format also hits on 2 utilities accounts: none is a fluke
+    const edu = Array.from({ length: 10 }, (_, k) =>
+      v({ day: k, author: `e${k}`, app: "Alpha", app_category: "education" }),
+    );
+    const util = [
+      v({ day: 3, author: "u1", app: "Beta", app_category: "utilities" }),
+      v({ day: 4, author: "u2", app: "Gamma", app_category: "utilities" }),
+    ];
+    const cut = flukeBy([...edu, ...util], "2026-12-01T00:00:00Z", (x) => x.app_category);
+    expect(cut.education).toMatchObject({ n: 10, flukes: 0 });
+  });
 });

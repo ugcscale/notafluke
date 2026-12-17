@@ -52,6 +52,7 @@ export default defineConfig({
           slug: "play-by-the-rules",
         },
         { label: "About", translations: { es: "Acerca de" }, slug: "about" },
+        { label: "Open data", translations: { es: "Datos abiertos" }, slug: "open-data" },
         { label: "Contribute", translations: { es: "Contribuir" }, slug: "contribute" },
         { label: "For agents", translations: { es: "Para agentes" }, slug: "for-agents" },
       ],

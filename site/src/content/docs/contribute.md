@@ -11,6 +11,12 @@ Thanks for helping. Everything here is open: code under MIT, docs and data under
 - Never add TikTok links, handles, video IDs, real captions or API keys to code, fixtures, docs or issues. Fixtures are synthetic.
 - Removals of an app or account go by email ([PRIVACY.md](https://github.com/ugcscale/notafluke/blob/main/PRIVACY.md)), never through an issue.
 
+## Propose a hook without code
+
+Seen a hook or a format that works and the taxonomy is missing? Use the [propose form](https://github.com/ugcscale/notafluke/issues/new?template=propose-hook.yml): describe it in words and give one to three templates with [SLOTS]. The maintainers check it against the weekly scans, and it goes in when it shows up on 3 or more independent accounts from 2 or more apps. Accepted proposals are credited in the README.
+
+To add one yourself, edit `taxonomy/hooks.yaml` (or `formats.yaml`) with an English and a Spanish template, run `npm run check-taxonomy` and open a pull request.
+
 ## Kinds of pull request
 
 | Kind | Where | What we check |

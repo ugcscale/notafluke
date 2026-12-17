@@ -23,10 +23,19 @@ export interface FlukeResult {
 const DAY = 86_400_000;
 const fid = (v: Labeled) => `${v.format}.${v.hook_type}`;
 
-/** `asOf` is when the data ends (the newest capture); windows open after it are censored. */
-export function flukeRate(videos: readonly Labeled[], asOf: string): FlukeResult {
+/**
+ * `asOf` is when the data ends (the newest capture); windows open after it are censored.
+ * `only` picks which outliers are counted; whether their format repeated is always judged on
+ * every video, so a cut by market or category does not turn a format that repeated elsewhere
+ * into a fluke.
+ */
+export function flukeRate(
+  videos: readonly Labeled[],
+  asOf: string,
+  only: (v: Labeled) => boolean = () => true,
+): FlukeResult {
   const end = Date.parse(asOf);
-  const outliers = videos.filter((v) => v.status === "outlier" && v.format !== "other");
+  const outliers = videos.filter((v) => v.status === "outlier" && v.format !== "other" && only(v));
   let n = 0;
   let flukes = 0;
   let censored = 0;
@@ -66,10 +75,7 @@ export function flukeBy(
 ): Record<string, FlukeResult> {
   const out: Record<string, FlukeResult> = {};
   for (const k of [...new Set(videos.map(key))].sort()) {
-    const r = flukeRate(
-      videos.filter((v) => key(v) === k),
-      asOf,
-    );
+    const r = flukeRate(videos, asOf, (v) => key(v) === k);
     if (r.n >= MIN_CUT_N) out[k] = r;
   }
   return out;

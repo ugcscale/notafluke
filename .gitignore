@@ -28,4 +28,5 @@ reports/
 site/dist/
 site/.astro/
 site/public/index/
+site/public/taxonomy/
 site/public/openapi.yaml
