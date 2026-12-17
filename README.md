@@ -63,7 +63,7 @@ No weekly index has been published yet. When it is, this section is generated fr
 
 ## Contributing
 
-Issues and pull requests are welcome, signed off under the [DCO](https://developercertificate.org/) (`git commit -s`). Run `npm ci && npm test && npm run lint` before a PR. Never paste TikTok links or handles in issues; removals go by email ([PRIVACY.md](PRIVACY.md)). Specs of record live in [docs/spec/](docs/spec/); [AGENTS.md](AGENTS.md) has the short version for coding agents.
+Ideas and questions go to [Discussions](https://github.com/ugcscale/notafluke/discussions); issues labeled [good first issue](https://github.com/ugcscale/notafluke/labels/good%20first%20issue) are a place to start. Issues and pull requests are welcome, signed off under the [DCO](https://developercertificate.org/) (`git commit -s`). Run `npm ci && npm test && npm run lint` before a PR. Never paste TikTok links or handles in issues; removals go by email ([PRIVACY.md](PRIVACY.md)). Specs of record live in [docs/spec/](docs/spec/); [AGENTS.md](AGENTS.md) has the short version for coding agents.
 
 ## Work with UGC Scale
 
