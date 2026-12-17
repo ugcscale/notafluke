@@ -46,6 +46,8 @@ WEEK="$(node -p "require('$WORK/dump.json').week")"
 mkdir -p data/snapshots
 cp "$WORK/dump.json" "data/snapshots/${WEEK}.json"
 cp "$WORK/dump.json" data/latest.json
+# the site's format pages read the newest snapshot; keep them in the same PR so the drift check passes
+node site/scripts/gen-pages.mjs
 npm run -s check-public
 npm run -s reid-sample -- --seed "$WEEK" > "$STATE/reid-${WEEK}.txt"
 
@@ -59,7 +61,7 @@ BRANCH="index/${WEEK}"
 git config user.name "notafluke-index"
 git config user.email "notafluke-index@users.noreply.github.com"
 git checkout -q -b "$BRANCH"
-git add data/snapshots data/latest.json
+git add data/snapshots data/latest.json site/src/content/docs
 git commit -q -s -m "data: index ${WEEK}"
 git push -q origin "$BRANCH"
 ROWS="$(node -p "require('$WORK/dump.json').rows.length")"
