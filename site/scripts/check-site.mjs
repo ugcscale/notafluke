@@ -14,7 +14,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const docs = join(here, "..", "src", "content", "docs");
 const dictations = join(here, "..", "..", ".dictation");
 const release = process.argv.includes("--release");
-const GENERATED = new Set(["formats", "hooks", "contribute", "for-agents", "open-data"]);
+const GENERATED = new Set(["formats", "hooks", "contribute", "for-agents", "open-data", "updates"]);
 const NO_CTA = new Set(["start-here", "method", "play-by-the-rules", "index"]);
 
 const walk = (d) =>

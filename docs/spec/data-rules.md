@@ -19,7 +19,7 @@ Never public: TikTok video or user IDs, handles, URLs, captions, verbatim hooks,
 ## Dump
 
 - Path: `data/snapshots/YYYY-WW.json`, schema `index-0.1.0` (zod strict in `src/index/schema.ts`, JSON Schema generated to `data/schema/`)
-- Built weekly by the maintainers: a cron job on their server reads the new rows of the public page ugcscale.app/hooks and recent app posts from the UGC Formats public API, fetches each account's history with ScrapeCreators, runs this same core (`score --input`, `export --dump`) and opens a PR. The PR is merged by hand for the first 4 weeks
+- Built weekly by the maintainers: a cron job on their server reads the new rows of the public page ugcscale.app/hooks, recent app posts from the UGC Formats public API and a rotating set of TikTok keyword searches (private keyword list, ScrapeCreators, 1 credit each), fetches each account's history with ScrapeCreators, runs this same core (`score --input`, `export --dump`) and opens a PR. The PR is merged by hand for the first 4 weeks
 - Only the maintainers' bot may change `data/snapshots/`. `npm pack` never includes `data/`
 - `DATA.md` explains that a missing app means nothing (so absence does not reveal anything)
 

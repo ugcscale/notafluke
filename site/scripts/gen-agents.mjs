@@ -46,6 +46,18 @@ const out = join(pub, "index");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "snapshots"), { recursive: true });
 for (const f of snaps) cpSync(join(snapDir, f), join(out, "snapshots", f));
+const updDir = join(repo, "data", "updates");
+mkdirSync(join(out, "updates"), { recursive: true });
+if (existsSync(updDir))
+  for (const f of readdirSync(updDir).filter((x) => /^\d{4}-W\d{2}\.json$/.test(x)))
+    cpSync(join(updDir, f), join(out, "updates", f));
+const updateLine = (week) => {
+  const f = join(updDir, `${week}.json`);
+  if (!existsSync(f)) return "";
+  const u = JSON.parse(readFileSync(f, "utf8"));
+  const l = (xs) => (xs.length ? xs.join(", ") : "none");
+  return ` New: ${l(u.new_patterns)}. Dropped: ${l(u.dropped_patterns)}. ${u.accounts} accounts scanned.`;
+};
 if (existsSync(join(repo, "data", "latest.json")))
   cpSync(join(repo, "data", "latest.json"), join(out, "latest.json"));
 
@@ -134,7 +146,7 @@ const items = snaps
       <link>${url}</link>
       <guid isPermaLink="false">notafluke-index-${s.week}</guid>
       <pubDate>${new Date(s.generated_at).toUTCString()}</pubDate>
-      <description>${esc(`${s.rows.length} patterns on 3+ independent accounts (${v} validated on 2+ apps). Scorer ${s.scorer_version}, taxonomy ${s.taxonomy_version}. CC BY 4.0.`)}</description>
+      <description>${esc(`${s.rows.length} patterns on 3+ independent accounts (${v} validated on 2+ apps). Scorer ${s.scorer_version}, taxonomy ${s.taxonomy_version}.${updateLine(s.week)} Notes: ${SITE}/updates/ CC BY 4.0.`)}</description>
     </item>`;
   });
 writeFileSync(

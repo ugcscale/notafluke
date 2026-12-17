@@ -1,7 +1,7 @@
 name: data guard
 
 # Every change to data/ is checked: strict schema, public guard and, when the secret is set,
-# the removal list. Only the index bot may change data/snapshots and data/latest.json.
+# the removal list. Only the index bot may change data/snapshots, data/updates and data/latest.json.
 on:
   pull_request:
     paths: ["data/**"]
@@ -35,9 +35,9 @@ jobs:
           BOT: ${{ vars.INDEX_BOT_LOGIN }}
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          changed=$(git diff --name-only "$BASE" HEAD -- data/snapshots data/latest.json)
+          changed=$(git diff --name-only "$BASE" HEAD -- data/snapshots data/updates data/latest.json)
           if [ -n "$changed" ] && [ "$AUTHOR" != "${BOT:-none}" ]; then
-            echo "data/snapshots and data/latest.json are written by the index bot only"
+            echo "data/snapshots, data/updates and data/latest.json are written by the index bot only"
             exit 1
           fi
       - name: npm pack never includes data/
