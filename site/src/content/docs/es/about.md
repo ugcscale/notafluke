@@ -9,7 +9,7 @@ notafluke lo mantiene el equipo de UGC Scale, una agencia de UGC gestionada para
 <!-- gen:start about -->
 ## Cómo se arma el índice
 
-Cada semana los mantenedores leen las filas nuevas de la página pública ugcscale.app/hooks, los posts recientes de apps que lista [UGC Formats](https://www.ugcformats.com) y una serie rotativa de búsquedas por keyword en TikTok en inglés, español y portugués, bajan la historia reciente de cada cuenta, comparan cada video con su propia cuenta y agrupan los formatos. Un formato queda validado cuando pega en 3 o más cuentas independientes de 2 o más apps. Qué es y qué no es el índice: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
+Cada semana los mantenedores leen las filas nuevas de la página pública ugcscale.app/hooks, los posts recientes de apps que lista [UGC Formats](https://www.ugcformats.com), una serie rotativa de búsquedas por keyword en TikTok en inglés, español y portugués y posts que nombran apps que suben en el top de Apple de Estados Unidos, México y Brasil, bajan la historia reciente de cada cuenta, comparan cada video con su propia cuenta y agrupan los formatos. Un formato queda validado cuando pega en 3 o más cuentas independientes de 2 o más apps. Qué es y qué no es el índice: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
 
 ## Licencias
 
