@@ -9,7 +9,7 @@ notafluke is maintained by the team at UGC Scale, a managed UGC agency for consu
 <!-- gen:start about -->
 ## How the index is built
 
-Each week the maintainers read the new rows of the public page ugcscale.app/hooks, recent app posts listed by [UGC Formats](https://www.ugcformats.com) and a rotating set of TikTok keyword searches in English, Spanish and Portuguese, fetch each account's recent history, score every video against its own account and group formats. A format is validated when it hits on 3 or more independent accounts from 2 or more apps. What the index is and is not: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
+Each week the maintainers read the new rows of the public page ugcscale.app/hooks, recent app posts listed by [UGC Formats](https://www.ugcformats.com), a rotating set of TikTok keyword searches in English, Spanish and Portuguese and posts that name apps climbing the Apple top charts in the US, Mexico and Brazil, fetch each account's recent history, score every video against its own account and group formats. A format is validated when it hits on 3 or more independent accounts from 2 or more apps. What the index is and is not: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
 
 ## Licenses
 

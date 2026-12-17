@@ -46,6 +46,21 @@ export function pickKeywords(list: readonly Keyword[], week: number, n: number):
 
 const TIKTOK_VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]+\/video\/\d{15,20}$/;
 
+/** Lowercase letters and digits only, accents removed: "CapCut: Video" and "#capcutvideo" compare equal. */
+export const squash = (s: string) =>
+  s
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+export interface SearchRowOptions {
+  /** App name written into the row (the hooks page `company`). */
+  company?: string;
+  /** Keep only posts whose caption mentions this name. */
+  mentions?: string;
+}
+
 /**
  * Turns one keyword search page into hooks page rows: organic posts only (no ads), a TikTok video
  * URL, posted on or after `since`, with at least `minViews` views.
@@ -55,8 +70,10 @@ export function rowsFromKeywordSearch(
   k: Keyword,
   since: string,
   minViews: number,
+  opts: SearchRowOptions = {},
 ): HooksPageRow[] {
   const from = Date.parse(since);
+  const must = opts.mentions ? squash(opts.mentions) : "";
   const out: HooksPageRow[] = [];
   for (const it of items) {
     const raw = ((it as { aweme_info?: unknown })?.aweme_info ?? it) as Record<string, unknown>;
@@ -73,9 +90,10 @@ export function rowsFromKeywordSearch(
     if (!Number.isFinite(t) || t < from) continue;
     const views = Number((raw.statistics as Record<string, unknown> | undefined)?.play_count) || 0;
     if (views < minViews) continue;
+    if (must && !squash(String(raw.desc ?? "")).includes(must)) continue;
     out.push({
       category: k.category,
-      company: "",
+      company: opts.company ?? "",
       date: new Date(t).toISOString().slice(0, 10),
       link,
       views,

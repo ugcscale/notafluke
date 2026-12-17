@@ -21,6 +21,7 @@ A signal that cannot be measured is `n/a`, never 0. Comment intent ("what app is
 | TikTok via ScrapeCreators | core | user's key | v0.x |
 | UGC Formats public API (ugcformats.com) | seeds for the weekly index: which TikTok posts of app brands to start from | free, no key, signed out (24 results a query), one request every 3 s; their terms of 2026-11-28 ask to use the API and to link back when results are shown | v0.1.1 |
 | TikTok keyword search via ScrapeCreators | seeds for the weekly index: a rotating set from a private keyword list (English, Spanish, Portuguese; proxy US, MX, BR), organic posts only, one per new account | maintainers' key, 1 credit a keyword | v0.1.1 |
+| Apple RSS top free (US, MX, BR) plus TikTok search by app name | seeds for the weekly index: apps that climbed 10+ places in a week (from the store snapshots) or rotate through ranks 21 to 100, searched by name from their country; only captions that name the app are kept; apps on the removal list are never searched | Apple: official public JSON; search: maintainers' key, 1 credit an app | v0.1.1 |
 | Apple RSS top free and top paid (US, MX, BR) | store echo | official public JSON, twice a day | snapshots before launch |
 | iTunes Lookup `userRatingCount` | store echo for apps outside the top 100 | official API, about 20 calls per minute | snapshots before launch |
 | Instagram Reels via ScrapeCreators | cross-platform | user's key, about 3 credits per format | v1.0 |

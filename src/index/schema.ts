@@ -71,6 +71,7 @@ export const UpdateDoc = z.strictObject({
     hooks_page: z.number().int().min(0).nullable(),
     ugcformats: z.number().int().min(0).nullable(),
     keyword_search: z.number().int().min(0).nullable(),
+    store_charts: z.number().int().min(0).nullable(),
   }),
   /** Proxy countries the keyword searches ran from (US, MX, BR...). */
   markets_searched: z.array(z.string().regex(/^[A-Z]{2}$/)).max(20),

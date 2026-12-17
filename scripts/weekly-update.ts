@@ -65,6 +65,7 @@ const doc = UpdateDoc.parse({
     hooks_page: num(stats.hooks_page),
     ugcformats: num(stats.ugcformats),
     keyword_search: num(stats.keyword_search),
+    store_charts: num(stats.store_charts),
   },
   markets_searched: Array.isArray(stats.markets_searched) ? stats.markets_searched : [],
   accounts: new Set(seeds.map((s) => String(s.link ?? "").split("/")[3])).size,
@@ -84,7 +85,7 @@ if (summaryPath) {
   const list = (xs: string[]) => (xs.length ? xs.join(", ") : "none");
   writeFileSync(
     summaryPath,
-    `Seeds: ${sd.hooks_page ?? "-"} hooks page, ${sd.ugcformats ?? "-"} UGC Formats, ${sd.keyword_search ?? "-"} keyword search (markets ${doc.markets_searched.join(", ") || "-"}); ${doc.accounts} accounts. ${doc.validated} validated; new: ${list(doc.new_patterns)}; dropped: ${list(doc.dropped_patterns)}. Spent US$${doc.spent_usd ?? "?"}.`,
+    `Seeds: ${sd.hooks_page ?? "-"} hooks page, ${sd.ugcformats ?? "-"} UGC Formats, ${sd.keyword_search ?? "-"} keyword search, ${sd.store_charts ?? "-"} Apple charts (markets ${doc.markets_searched.join(", ") || "-"}); ${doc.accounts} accounts. ${doc.validated} validated; new: ${list(doc.new_patterns)}; dropped: ${list(doc.dropped_patterns)}. Spent US$${doc.spent_usd ?? "?"}.`,
   );
 }
 console.error(
