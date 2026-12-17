@@ -29,7 +29,6 @@ A short video, usually 7 to 15 seconds, of a real person talking to camera on a 
 <!-- gen:start hooks -->
 - I hate [TASK] (`pain_callout`)
 - I used to struggle with [PROBLEM] (`pain_callout`)
-- As a [IDENTITY], here are my [N] rules (`audience_callout`)
 <!-- gen:end -->
 
 ## Brief in 5 lines
@@ -47,7 +46,11 @@ The index does not publish single videos. Examples are added here from a public 
 ## Live data
 
 <!-- gen:start data -->
-No data yet: the public index has no week with this format on 3 or more independent accounts.
+Data as of 2026-W51, from the notafluke index (CC BY 4.0). Only patterns on 3 or more independent accounts, numbers in ranges.
+
+| Pattern | Status | Units that hit | Units that tried | Apps | Views | Lift |
+| --- | --- | --- | --- | --- | --- | --- |
+| `talking_head_story.pain_callout` (US) | validated | 3 | 4 | 2 | 500k-1M | 100x+ |
 <!-- gen:end -->
 
 ## Mistakes

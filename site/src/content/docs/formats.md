@@ -61,4 +61,8 @@ description: "Every format in the taxonomy, with what makes it that format and w
 
 ## Live data
 
-No data yet: the public index has no week with this format on 3 or more independent accounts.
+Data as of 2026-W51, from the notafluke index (CC BY 4.0). Only patterns on 3 or more independent accounts, numbers in ranges.
+
+| Pattern | Status | Units that hit | Units that tried | Apps | Views | Lift |
+| --- | --- | --- | --- | --- | --- | --- |
+| `talking_head_story.pain_callout` (US) | validated | 3 | 4 | 2 | 500k-1M | 100x+ |
