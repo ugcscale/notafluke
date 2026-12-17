@@ -9,7 +9,7 @@ notafluke is maintained by the team at UGC Scale, a managed UGC agency for consu
 <!-- gen:start about -->
 ## How the index is built
 
-Each week the maintainers read the new rows of the public page ugcscale.app/hooks, fetch each account's recent history, score every video against its own account and group formats. A format is validated when it hits on 3 or more independent accounts from 2 or more apps. What the index is and is not: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
+Each week the maintainers read the new rows of the public page ugcscale.app/hooks and recent app posts listed by [UGC Formats](https://www.ugcformats.com), fetch each account's recent history, score every video against its own account and group formats. A format is validated when it hits on 3 or more independent accounts from 2 or more apps. What the index is and is not: [DATA.md](https://github.com/ugcscale/notafluke/blob/main/DATA.md).
 
 ## Licenses
 

@@ -1,5 +1,5 @@
 import { parseTikTokLink } from "../adapters/sheet.ts";
-import type { APP_CATEGORIES } from "../classify/schema.ts";
+import { APP_CATEGORIES } from "../classify/schema.ts";
 
 /** One row of the maintainers' public hooks page: the starting point of the weekly index. */
 export interface Seed {
@@ -30,8 +30,12 @@ export const PAGE_CATEGORIES: Record<string, (typeof APP_CATEGORIES)[number]> = 
   "utilities & everyday tools": "utilities",
 };
 
+/** A hooks page category, or one of the taxonomy's app categories as is (other sources). */
 export function pageCategory(raw: string): (typeof APP_CATEGORIES)[number] {
-  return PAGE_CATEGORIES[raw.trim().toLowerCase()] ?? "other";
+  const k = raw.trim().toLowerCase();
+  return (PAGE_CATEGORIES[k] ??
+    (APP_CATEGORIES as readonly string[]).find((c) => c === k) ??
+    "other") as (typeof APP_CATEGORIES)[number];
 }
 
 /**
