@@ -1,6 +1,6 @@
 {
   "name": "notafluke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find TikTok formats for consumer apps that repeat on 3+ independent accounts from 2+ apps, each video scored against its own account's baseline. CLI, read-only MCP server, Claude Code skill and an open weekly index",
   "keywords": [
     "tiktok",

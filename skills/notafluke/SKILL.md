@@ -24,7 +24,7 @@ license: MIT
 notafluke is a CLI. Run it with Bash, always pinned to this version:
 
 ```bash
-npx -y notafluke@0.1.0 <command>
+npx -y notafluke@0.1.1 <command>
 ```
 
 ## What it does
@@ -53,7 +53,7 @@ npx -y notafluke@0.1.0 <command>
 ## How to work with the user
 
 - Before any `run`, run the same command with `--dry-run`, show the estimate and wait for the user's OK.
-- Keys: never ask the user to paste keys into the chat. They run `npx -y notafluke@0.1.0 init` themselves, or put `SCRAPECREATORS_API_KEY` and `OPENROUTER_API_KEY` in a `.env` file.
+- Keys: never ask the user to paste keys into the chat. They run `npx -y notafluke@0.1.1 init` themselves, or put `SCRAPECREATORS_API_KEY` and `OPENROUTER_API_KEY` in a `.env` file.
 - Report statuses as printed: "validated", "single app" or "candidate", with the evidence line ("3 of 5 units, 2 apps"). Never call a candidate validated, and never say a format will go viral.
 - Handles and video links in local reports are for the user's own research. Exports and the public index never contain them; keep it that way when summarizing.
 - To turn a format into instructions for creators, use the "Copy brief" button in `report.html` or the MCP tool `notafluke_draft_creator_brief`.
@@ -64,7 +64,7 @@ npx -y notafluke@0.1.0 <command>
 
 ## Read-only MCP server
 
-The same package serves 5 read-only tools over stdio: `npx -y notafluke@0.1.0 mcp`. No keys needed. Use it to list formats from the public weekly index (CC BY 4.0) or from local scans, get one format, search the taxonomy, estimate a scan's cost and draft a creator brief.
+The same package serves 5 read-only tools over stdio: `npx -y notafluke@0.1.1 mcp`. No keys needed. Use it to list formats from the public weekly index (CC BY 4.0) or from local scans, get one format, search the taxonomy, estimate a scan's cost and draft a creator brief.
 
 ## Limits
 

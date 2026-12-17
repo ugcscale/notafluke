@@ -10,7 +10,7 @@ Find TikTok formats for consumer apps that beat each account's own baseline and 
 Servidor MCP por stdio, siempre con versión fija:
 
 ```sh
-npx -y notafluke@0.1.0 mcp
+npx -y notafluke@0.1.1 mcp
 ```
 
 Plugin de Claude Code: `/plugin marketplace add ugcscale/notafluke` y después `/plugin install notafluke@notafluke`. El índice no necesita keys. Los escaneos nuevos usan las keys propias del usuario (`SCRAPECREATORS_API_KEY` y `OPENROUTER_API_KEY`) y muestran el costo estimado antes.

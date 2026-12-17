@@ -1,6 +1,6 @@
 {
   "name": "notafluke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Viral TikTok formats and hooks for apps, counted only when they repeat on 3+ independent accounts from 2+ apps",
   "author": {
     "name": "notafluke maintainers"
@@ -12,7 +12,7 @@
   "mcpServers": {
     "notafluke": {
       "command": "npx",
-      "args": ["-y", "notafluke@0.1.0", "mcp"]
+      "args": ["-y", "notafluke@0.1.1", "mcp"]
     }
   }
 }
