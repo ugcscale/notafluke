@@ -3,7 +3,8 @@
 // feed alone is written and the week goes on.
 //
 //   node --experimental-strip-types scripts/ugcformats-seeds.ts --feed <hooks.json> \
-//     --feed-since <iso> --since <iso> --out <seeds.json>
+//     --feed-since <iso> --since <iso> --out <seeds.json> [--max 80]
+// --max keeps the most viewed UGC Formats posts, so the week stays under its --max-usd cap.
 import { readFileSync, writeFileSync } from "node:fs";
 import {
   type HooksPageRow,
@@ -20,6 +21,7 @@ const feedPath = arg("feed");
 const feedSince = arg("feed-since");
 const since = arg("since");
 const out = arg("out");
+const max = Number(arg("max") ?? 80);
 if (!feedPath || !feedSince || !since || !out) {
   console.error(
     "usage: ugcformats-seeds.ts --feed <hooks.json> --feed-since <iso> --since <iso> --out <file>",
@@ -66,7 +68,9 @@ for (const q of UGCFORMATS_QUERIES) {
   }
   await sleep(3000);
 }
-const unique = [...new Map(rows.map((r) => [r.link, r])).values()];
+const unique = [...new Map(rows.map((r) => [r.link, r])).values()]
+  .sort((a, b) => b.views - a.views)
+  .slice(0, max);
 writeFileSync(out, JSON.stringify({ hooks: [...feedRows, ...unique] }));
 console.error(
   `seeds: ${feedRows.length} from the hooks page, ${unique.length} from UGC Formats (${UGCFORMATS_QUERIES.length - failed} of ${UGCFORMATS_QUERIES.length} queries answered)`,

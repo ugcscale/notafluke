@@ -11,6 +11,7 @@
 #   INDEX_DAYS (7): hooks page rows read this week   INDEX_WINDOW_DAYS (28): runs the dump adds up
 #   INDEX_UGCFORMATS (1): also start from UGC Formats posts (public API, src/index/ugcformats.ts)
 #   INDEX_UGCFORMATS_DAYS (21): their library is pulled weekly, so it lags a few days
+#   INDEX_UGCFORMATS_MAX (80): most viewed UGC Formats posts kept, so the week fits INDEX_MAX_USD
 #   INDEX_MAX_USD (1.50)  INDEX_REPO (ugcscale/notafluke)  INDEX_STATE (/state)
 #   INDEX_DRY_RUN=1  build the dump and stop before git (for the first runs and for tests)
 set -euo pipefail
@@ -41,7 +42,8 @@ SEEDS="$WORK/hooks.json"
 if [ "${INDEX_UGCFORMATS:-1}" = "1" ]; then
   USINCE="$(date -u -d "-${INDEX_UGCFORMATS_DAYS:-21} days" +%Y-%m-%dT%H:%M:%SZ)"
   node --experimental-strip-types --no-warnings scripts/ugcformats-seeds.ts \
-    --feed "$WORK/hooks.json" --feed-since "$SINCE" --since "$USINCE" --out "$WORK/seeds.json"
+    --feed "$WORK/hooks.json" --feed-since "$SINCE" --since "$USINCE" --out "$WORK/seeds.json" \
+    --max "${INDEX_UGCFORMATS_MAX:-80}"
   SEEDS="$WORK/seeds.json"
   SINCE="$USINCE"
 fi
