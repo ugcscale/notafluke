@@ -11,16 +11,18 @@
 #   INDEX_DAYS (7): hooks page rows read this week   INDEX_WINDOW_DAYS (28): runs the dump adds up
 #   INDEX_UGCFORMATS (1): also start from UGC Formats posts (public API, src/index/ugcformats.ts)
 #   INDEX_UGCFORMATS_DAYS (21): their library is pulled weekly, so it lags a few days
-#   INDEX_UGCFORMATS_MAX (40): most viewed UGC Formats posts kept, so the week fits INDEX_MAX_USD
+#   INDEX_UGCFORMATS_MAX (80): most viewed UGC Formats posts kept, so the week fits INDEX_MAX_USD
 #   INDEX_KEYWORDS_FILE: private keyword list (category,keyword[,region]) for TikTok keyword search
 #                        (src/index/keywords.ts); unset or missing = source off
-#   INDEX_KEYWORDS_PER_WEEK (30): keywords searched each week, rotating, 1 credit each
-#   INDEX_KEYWORDS_MAX (25): new accounts kept from keyword search
+#   INDEX_KEYWORDS_PER_WEEK (60): keywords searched each week, rotating, 1 credit each
+#   INDEX_KEYWORDS_MAX (60): new accounts kept from keyword search
 #   INDEX_CHARTS (1): also search apps from the Apple top free charts (US, MX, BR) by name,
 #                     risers first (src/index/charts.ts); uses $INDEX_STATE/stores.sqlite if present
-#   INDEX_CHARTS_APPS (15): apps searched, 1 credit each   INDEX_CHARTS_MAX (15): new accounts kept
-#   INDEX_MAX_ACCOUNTS (110): hard cap on accounts scanned, so the estimate stays under INDEX_MAX_USD
-#   INDEX_MAX_USD (1.50)  INDEX_REPO (ugcscale/notafluke)  INDEX_STATE (/state)
+#   INDEX_CHARTS_APPS (30): apps searched, 1 credit each   INDEX_CHARTS_MAX (30): new accounts kept
+#   INDEX_MAX_ACCOUNTS (250): hard cap on accounts scanned, so the estimate stays under INDEX_MAX_USD
+#   INDEX_MAX_VIDEO (150): videos sent to the video tier at most
+#   INDEX_MAX_USD (4.00): the run estimate is up to US$3.18 at these caps (1,250 credits at US$0.002
+#                   plus classification); seed searches add up to 90 credits on top  INDEX_REPO (ugcscale/notafluke)  INDEX_STATE (/state)
 #   INDEX_DRY_RUN=1  build the dump and stop before git (for the first runs and for tests)
 set -euo pipefail
 
@@ -30,7 +32,7 @@ NOTAFLUKE_EXCLUSIONS_JSON="$(cat "$NOTAFLUKE_EXCLUSIONS_FILE")"
 export NOTAFLUKE_EXCLUSIONS_JSON
 DAYS="${INDEX_DAYS:-7}"
 WINDOW="${INDEX_WINDOW_DAYS:-28}"
-MAX_USD="${INDEX_MAX_USD:-1.50}"
+MAX_USD="${INDEX_MAX_USD:-4.00}"
 REPO="${INDEX_REPO:-ugcscale/notafluke}"
 STATE="${INDEX_STATE:-/state}"
 WORK="$(mktemp -d)"
@@ -52,7 +54,7 @@ USINCE="$SINCE"
 if [ "${INDEX_UGCFORMATS:-1}" = "1" ]; then
   node --experimental-strip-types --no-warnings scripts/ugcformats-seeds.ts \
     --feed "$WORK/hooks.json" --feed-since "$SINCE" --since "$USINCE" --out "$WORK/seeds.json" \
-    --max "${INDEX_UGCFORMATS_MAX:-40}" --stats "$STATS"
+    --max "${INDEX_UGCFORMATS_MAX:-80}" --stats "$STATS"
 else
   # the feed alone, as seeds
   node -e 'const f=require(process.argv[1]);const s=Date.parse(process.argv[2]);const h=(f.hooks||[]).filter(x=>Date.parse(x.date)>=s);require("fs").writeFileSync(process.argv[3],JSON.stringify({hooks:h}));require("fs").writeFileSync(process.argv[4],JSON.stringify({hooks_page:h.length}))' \
@@ -62,20 +64,20 @@ if [ -n "${INDEX_KEYWORDS_FILE:-}" ] && [ -f "${INDEX_KEYWORDS_FILE}" ]; then
   node --experimental-strip-types --no-warnings scripts/keyword-seeds.ts \
     --in "$WORK/seeds.json" --out "$WORK/seeds.json" --keywords "$INDEX_KEYWORDS_FILE" \
     --since "$(date -u -d '-7 days' +%Y-%m-%dT%H:%M:%SZ)" --week "$(date -u +%V)" \
-    --n "${INDEX_KEYWORDS_PER_WEEK:-30}" --max "${INDEX_KEYWORDS_MAX:-25}" --stats "$STATS"
+    --n "${INDEX_KEYWORDS_PER_WEEK:-60}" --max "${INDEX_KEYWORDS_MAX:-60}" --stats "$STATS"
 fi
 if [ "${INDEX_CHARTS:-1}" = "1" ]; then
   node --experimental-strip-types --no-warnings scripts/chart-seeds.ts \
     --in "$WORK/seeds.json" --out "$WORK/seeds.json" --stores-db "$STATE/stores.sqlite" \
     --since "$(date -u -d '-14 days' +%Y-%m-%dT%H:%M:%SZ)" --week "$(date -u +%V)" \
-    --n "${INDEX_CHARTS_APPS:-15}" --max "${INDEX_CHARTS_MAX:-15}" --stats "$STATS"
+    --n "${INDEX_CHARTS_APPS:-30}" --max "${INDEX_CHARTS_MAX:-30}" --stats "$STATS"
 fi
 SEEDS="$WORK/seeds.json"
 SINCE="$USINCE"
 
 # the database lives in the state volume so classifications are cached from week to week
 node dist/cli.mjs run --seeds-from "$SEEDS" --since "$SINCE" \
-  --max-accounts "${INDEX_MAX_ACCOUNTS:-110}" --history-pages 2 --max-history-pages 5 --max-video 80 --max-usd "$MAX_USD" \
+  --max-accounts "${INDEX_MAX_ACCOUNTS:-250}" --history-pages 2 --max-history-pages 5 --max-video "${INDEX_MAX_VIDEO:-150}" --max-usd "$MAX_USD" \
   --db "$STATE/index.sqlite" --no-report --quiet --yes
 
 node dist/cli.mjs export --dump --days "$WINDOW" --db "$STATE/index.sqlite" --out "$WORK/dump.json"
