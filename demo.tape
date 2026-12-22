@@ -2,9 +2,9 @@
 # CI: the "demo gif" workflow. Locally: vhs demo.tape (needs a built CLI: npm run build).
 Output docs/demo.gif
 Set Shell bash
-Set FontSize 15
-Set Width 1200
-Set Height 720
+Set FontSize 14
+Set Width 1520
+Set Height 760
 Set Theme "GitHub Dark"
 Set TypingSpeed 40ms
 

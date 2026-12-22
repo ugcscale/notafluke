@@ -1,6 +1,6 @@
 name: demo gif
 
-# Renders docs/demo.gif from demo.tape and uploads it as an artifact. Run by hand.
+# Renders docs/demo.gif from demo.tape and uploads it as an artifact. Run by hand, then commit the GIF.
 on:
   workflow_dispatch:
 

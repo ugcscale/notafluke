@@ -17,11 +17,11 @@ claude mcp add notafluke -- npx -y notafluke@0.1.1 mcp  # 5 read-only tools: pub
 
 Claude Code plugin: `/plugin marketplace add ugcscale/notafluke`, then `/plugin install notafluke@notafluke`. Scanning your own niche uses your ScrapeCreators and OpenRouter keys and shows the cost first (`notafluke run "<keyword>" --dry-run`).
 
-<!-- demo GIF: docs/demo.gif, rendered from demo.tape by the "demo gif" workflow -->
+![notafluke demo on synthetic data: each video scored against its own account, then formats grouped and validated only on 3+ independent units from 2+ apps](docs/demo.gif)
 
 ## Ask your agent
 
-- "Which TikTok formats are validated for fitness apps in Mexico in the latest notafluke index?" (`notafluke_list_tiktok_formats`)
+- "Which TikTok formats for US apps are validated in the latest notafluke index, and on how many independent units?" (`notafluke_list_tiktok_formats`)
 - "A slideshow for a habit app went viral on a small account. Is that format validated or still a candidate, and on how many independent units?" (`notafluke_get_format`)
 - "Turn the slideshow_transformation format into a brief for real creators, in Spanish, for a budgeting app." (`notafluke_draft_creator_brief`)
 
