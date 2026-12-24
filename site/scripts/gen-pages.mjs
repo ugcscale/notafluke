@@ -233,8 +233,38 @@ Código MIT. Documentación y datos CC BY 4.0. Crédito: "notafluke, https://git
   },
 };
 
-const fm = (title, description) =>
-  `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n\n`;
+const fm = (title, description, jsonLd) =>
+  `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n${
+    jsonLd
+      ? `head:\n  - tag: script\n    attrs:\n      type: application/ld+json\n    content: ${JSON.stringify(JSON.stringify(jsonLd))}\n`
+      : ""
+  }---\n\n`;
+
+// schema.org Dataset for the open-data page, so dataset search engines can list the index
+const SITE = "https://notafluke.ugcscale.app";
+const dataset = (lang) => ({
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  name: lang === "es" ? "Índice semanal de notafluke" : "notafluke weekly index",
+  description:
+    lang === "es"
+      ? "Formatos y hooks de TikTok para apps de consumo que superaron la media de su propia cuenta en 3 o más cuentas independientes, por mercado (Estados Unidos, México, Brasil). Una fila por par de formato y hook, con views, lift y seguidores en rangos, sin handles, links ni IDs. Se publica cada semana."
+      : "TikTok formats and hooks for consumer apps that beat their own account's baseline on 3 or more independent accounts, by market (US, Mexico, Brazil). One row per format and hook pair, with views, lift and followers in ranges and no handles, links or IDs. Published weekly.",
+  url: `${SITE}${lang === "es" ? "/es" : ""}/open-data/`,
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  isAccessibleForFree: true,
+  inLanguage: lang,
+  spatialCoverage: ["United States", "Mexico", "Brazil"],
+  ...(snap ? { dateModified: snap.generated_at } : {}),
+  distribution: [
+    {
+      "@type": "DataDownload",
+      encodingFormat: "application/json",
+      contentUrl: `${SITE}/index/latest.json`,
+    },
+    { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${SITE}/index/latest.csv` },
+  ],
+});
 const path = (lang, name) => join(docs, lang === "en" ? "" : "es", `${name}.md`);
 const label = (x, lang) => (lang === "es" ? (x.es?.label ?? x.label) : x.label);
 const def = (x, lang) => (lang === "es" ? (x.es?.definition ?? x.definition) : x.definition);
@@ -361,7 +391,7 @@ for (const lang of ["en", "es"]) {
       "](https://github.com/ugcscale/notafluke/blob/main/$1)",
     );
   writeFileSync(path(lang, "contribute"), fm(...t.contribute) + contributing);
-  writeFileSync(path(lang, "open-data"), `${fm(...t.openData)}${t.openDataBody}\n`);
+  writeFileSync(path(lang, "open-data"), `${fm(...t.openData, dataset(lang))}${t.openDataBody}\n`);
   writeFileSync(path(lang, "updates"), fm(...t.updates) + updatesBody(lang));
 
   // blocks inside hand-written pages

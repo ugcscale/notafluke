@@ -1,6 +1,11 @@
 ---
 title: "Open data"
 description: "Download the weekly index and the hook library as JSON or CSV, free under CC BY 4.0."
+head:
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: "{\"@context\":\"https://schema.org\",\"@type\":\"Dataset\",\"name\":\"notafluke weekly index\",\"description\":\"TikTok formats and hooks for consumer apps that beat their own account's baseline on 3 or more independent accounts, by market (US, Mexico, Brazil). One row per format and hook pair, with views, lift and followers in ranges and no handles, links or IDs. Published weekly.\",\"url\":\"https://notafluke.ugcscale.app/open-data/\",\"license\":\"https://creativecommons.org/licenses/by/4.0/\",\"isAccessibleForFree\":true,\"inLanguage\":\"en\",\"spatialCoverage\":[\"United States\",\"Mexico\",\"Brazil\"],\"dateModified\":\"2026-12-16T21:11:19Z\",\"distribution\":[{\"@type\":\"DataDownload\",\"encodingFormat\":\"application/json\",\"contentUrl\":\"https://notafluke.ugcscale.app/index/latest.json\"},{\"@type\":\"DataDownload\",\"encodingFormat\":\"text/csv\",\"contentUrl\":\"https://notafluke.ugcscale.app/index/latest.csv\"}]}"
 ---
 
 The weekly index and the hook library are free to download and reuse under CC BY 4.0. No sign-up and no keys. Credit: "notafluke, https://github.com/ugcscale/notafluke".
