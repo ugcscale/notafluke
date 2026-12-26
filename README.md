@@ -17,6 +17,35 @@ claude mcp add notafluke -- npx -y notafluke@0.1.1 mcp  # 5 read-only tools: pub
 
 Claude Code plugin: `/plugin marketplace add ugcscale/notafluke`, then `/plugin install notafluke@notafluke`. Scanning your own niche uses your ScrapeCreators and OpenRouter keys and shows the cost first (`notafluke run "<keyword>" --dry-run`).
 
+Cursor: add this to `.cursor/mcp.json` (or use Cursor Settings, then MCP, then Add new MCP server):
+
+```json
+{
+  "mcpServers": {
+    "notafluke": {
+      "command": "npx",
+      "args": ["-y", "notafluke@0.1.1", "mcp"]
+    }
+  }
+}
+```
+
+VS Code: add this to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "notafluke": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "notafluke@0.1.1", "mcp"]
+    }
+  }
+}
+```
+
+Both run the same read-only MCP server as the Claude Code command above, with no keys needed.
+
 ![notafluke demo on synthetic data: each video scored against its own account, then formats grouped and validated only on 3+ independent units from 2+ apps](docs/demo.gif)
 
 ## Ask your agent
