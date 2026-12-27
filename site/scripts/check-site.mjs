@@ -3,7 +3,8 @@
 // rules-guard  no TikTok links or handles, no numbers near "per day" / "per account"
 // cta-check    ugcscale.app only with UTMs and only on pages with cta: true; never on start-here,
 //              method or play-by-the-rules; no links to ugcraid.com
-// parity       every page exists in English and in Spanish
+// parity       every page exists in English and in Spanish; Portuguese (pt-br/) is partial, but each
+//              page there needs its English page
 // length       hand-written pages up to 700 words
 // trace-check  with a dictation in .dictation/<page>.txt, 70% of the page's word trigrams come from it
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -26,8 +27,8 @@ const walk = (d) =>
 const problems = [];
 const pages = walk(docs).map((p) => {
   const rel = relative(docs, p).replace(/\\/g, "/");
-  const lang = rel.startsWith("es/") ? "es" : "en";
-  const slug = rel.replace(/^es\//, "").replace(/\.mdx?$/, "");
+  const lang = /^(es|pt-br)\//.exec(rel)?.[1] ?? "en";
+  const slug = rel.replace(/^(es|pt-br)\//, "").replace(/\.mdx?$/, "");
   const text = readFileSync(p, "utf8");
   const [, front = "", body = text] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text) ?? [];
   return { rel, lang, slug, front, body };
@@ -48,7 +49,7 @@ for (const p of pages) {
     problems.push(`${where}: TikTok link`);
   if (/(^|[^\w.@/])@[A-Za-z0-9_.]{2,}/m.test(p.body)) problems.push(`${where}: @handle`);
   if (
-    /\d[\d.,]*\s*(\w+\s+){0,3}(per|a|each|por|al|cada)\s+(day|account|día|dia|cuenta)\b/i.test(
+    /\d[\d.,]*\s*([\p{L}\p{N}_]+\s+){0,3}(per|a|each|por|al|ao|cada)\s+(day|account|día|dia|cuenta|conta)\b/iu.test(
       p.body,
     )
   )
@@ -67,7 +68,10 @@ for (const p of pages) {
   // release
   if (release && /TODO/.test(p.body)) problems.push(`${where}: TODO left`);
   // trace-check, only where the maintainer's dictation is on this machine
-  const dict = join(dictations, `${p.lang === "es" ? "es-" : ""}${p.slug.replace(/\//g, "-")}.txt`);
+  const dict = join(
+    dictations,
+    `${p.lang === "en" ? "" : `${p.lang}-`}${p.slug.replace(/\//g, "-")}.txt`,
+  );
   if (!GENERATED.has(p.slug) && existsSync(dict)) {
     const tri = (ws) => new Set(ws.slice(2).map((w, i) => `${ws[i]} ${ws[i + 1]} ${w}`));
     const page = [...tri(words(prose(p.body)))];
@@ -99,7 +103,8 @@ const key = (p) => p.slug;
 const en = new Set(pages.filter((p) => p.lang === "en").map(key));
 const es = new Set(pages.filter((p) => p.lang === "es").map(key));
 for (const s of en) if (!es.has(s)) problems.push(`es/${s}.md: missing Spanish page`);
-for (const s of es) if (!en.has(s)) problems.push(`${s}.md: missing English page`);
+for (const p of pages)
+  if (p.lang !== "en" && !en.has(p.slug)) problems.push(`${p.rel}: missing English page`);
 
 if (problems.length) {
   console.error(problems.join("\n"));

@@ -44,7 +44,7 @@ May not: posts per day or per account, hours between videos, accounts per campai
 ## Tooling
 
 - Astro with `@astrojs/starlight` pinned, Pagefind, `starlight-llms-txt` for llms.txt and llms-full.txt, AGENTS.md
-- `en` at the root and `es/`
+- `en` at the root and `es/`. Portuguese (`pt-br/`) is partial: a page there needs its English page, and the rest fall back to English
 - Deploy to GitHub Pages
 - CI on PR: check-taxonomy, Vale, rules-guard, cta-check, en/es parity, link check, trace-check. On main: grep against the removal-list secret when it is set
 - CONTRIBUTING with PR templates (playbook page, preset, translation, fix), issue forms without URLs, `.all-contributorsrc`
