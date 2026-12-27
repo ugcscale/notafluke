@@ -56,7 +56,7 @@ export default defineConfig({
     // Starlight adds its own sitemap unless one is configured: this one is the same (en at the
     // root, es under /es/) plus <lastmod>.
     sitemap({
-      i18n: { defaultLocale: "root", locales: { root: "en", es: "es" } },
+      i18n: { defaultLocale: "root", locales: { root: "en", es: "es", "pt-br": "pt-BR" } },
       serialize: (item) => {
         const date = lastmod(item.url);
         return date ? { ...item, lastmod: date } : item;
@@ -68,7 +68,7 @@ export default defineConfig({
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },
-        es: { label: "Español", lang: "es" },
+        es: { label: "Español", lang: "es" }, "pt-br": { label: "Português (Brasil)", lang: "pt-BR" },
       },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/ugcscale/notafluke" }],
       // Cloudflare Web Analytics: page views without cookies (PRIVACY.md). The token is public.
@@ -84,7 +84,7 @@ export default defineConfig({
       ],
       components: { Footer: "./src/components/Footer.astro" },
       sidebar: [
-        { label: "Start here", translations: { es: "Empieza aquí" }, slug: "start-here" },
+        { label: "Start here", translations: { es: "Empieza aquí", "pt-br": "Comece aqui" }, slug: "start-here" },
         { label: "Method", translations: { es: "Método" }, slug: "method" },
         { label: "Formats", translations: { es: "Formatos" }, slug: "formats" },
         { label: "Hooks", slug: "hooks" },
